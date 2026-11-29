@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zimbabwe Driving Prep</title>
+<style>
+:root{--green:#087b43;--dark:#123326;--gold:#f6c343;--bg:#f4f7f5;--card:#fff;--muted:#64746b;--red:#d64545}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#17231c}
+header{background:linear-gradient(120deg,#075b35,#0d8a50);color:white;padding:18px 16px 24px;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between}.menuBtn{border:1px solid #ffffff66;background:#ffffff18;color:white;border-radius:12px;padding:10px 13px;font-size:20px}
+h1{font-size:23px;margin:14px 0 5px}.sub{opacity:.9;font-size:14px}
+.officer{margin:16px auto 0;display:flex;align-items:center;gap:12px;background:#ffffff16;border:1px solid #ffffff33;border-radius:16px;padding:12px}
+.officer .emoji{font-size:48px}.officer p{margin:3px 0;font-size:13px}
+main{max-width:780px;margin:auto;padding:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card,.panel{background:var(--card);border-radius:16px;padding:15px;box-shadow:0 3px 12px #163c2510;margin-bottom:12px}
+.tile{border:0;text-align:left;min-height:95px;color:var(--dark);cursor:pointer}
+.tile .ico{font-size:26px;display:block;margin-bottom:8px}.tile strong{display:block}
+button{font:inherit;cursor:pointer}.primary{background:var(--green);color:white;border:0;border-radius:12px;padding:11px 14px;font-weight:700}.secondary{background:#e8f2ec;color:var(--dark);border:0;border-radius:12px;padding:10px 12px}.danger{background:#fff0f0;color:#9b2424;border:0;border-radius:10px;padding:9px}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}.sectionTitle{margin:18px 2px 10px;font-size:18px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #d6e0d9;border-radius:12px;font:inherit;margin:7px 0;background:white}
+.drawer{position:fixed;inset:0;background:#0006;z-index:5}.drawerContent{background:white;width:min(320px,85vw);height:100%;padding:20px;box-shadow:4px 0 25px #0002}
+.drawerTop{display:flex;justify-content:space-between;align-items:center}.avatar{width:54px;height:54px;border-radius:50%;background:#e0f2e7;display:grid;place-items:center;font-size:24px}
+.badge{display:inline-block;border-radius:30px;padding:3px 8px;font-size:11px;font-weight:700;background:#fff2c9;color:#795800;margin-left:4px}.creator{background:#d9ebff;color:#14528c}.premium{background:#e9ddff;color:#6030a2}
+.list button{width:100%;text-align:left;margin:4px 0}.question{font-size:17px;font-weight:700;margin:12px 0}.answer{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1px solid #dce6df;background:white;border-radius:12px}.answer.correct{background:#e2f6e8;border-color:#2a9c54}.answer.wrong{background:#ffeded;border-color:#d55}
+.progress{height:7px;background:#e7eee9;border-radius:10px;overflow:hidden}.progress>div{height:100%;background:var(--green);width:0}
+.sign{font-size:38px;margin-right:10px}.noteTitle{display:flex;align-items:center;font-weight:700}
+.comment{border-top:1px solid #edf1ee;padding:12px 0}.comment p{margin:6px 0}.commentHeader{font-weight:700;font-size:14px}.like{border:0;background:none;color:#5e6f64;padding:3px 0}.notice{background:#fff8e2;border:1px solid #f2dda1;border-radius:12px;padding:10px;font-size:13px}
+footer{text-align:center;color:#6a786f;font-size:12px;padding:25px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f6c343;outline-offset:2px}
+button:disabled{opacity:.65;cursor:not-allowed}
+.answer{transition:background .15s,border-color .15s}
+.primary:hover{filter:brightness(.96)}
+
+.adminGrid{display:grid;grid-template-columns:1fr;gap:12px}.adminCode{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px;border-bottom:1px solid #edf1ee}.adminCode code{font-weight:700;letter-spacing:1px}.adminStat{background:#e8f2ec;padding:12px;border-radius:12px}.adminForm label{display:block;font-weight:600;margin-top:8px}.adminForm input,.adminForm textarea,.adminForm select{margin:4px 0 10px}.smallBtn{padding:7px 10px;border-radius:9px;border:0;background:#e8f2ec;color:#123326}.adminWarning{border:1px solid #f2dda1;background:#fff8e2;padding:12px;border-radius:12px;font-size:13px}
+@media(min-width:600px){.adminGrid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><button class="menuBtn" onclick="openDrawer()" aria-label="Open menu">☰</button><span>🇿🇼 Zimbabwe</span></div>
+ <h1>Zimbabwe Driving Prep</h1><div class="sub">Learn the road. Prepare with confidence.</div>
+ <div class="officer"><div class="emoji">👮🏽‍♂️</div><div><strong>Traffic Officer</strong><p>Study road rules, signs, and practice tests before your learner's licence exam.</p></div></div>
+</header>
+<div class="drawer hidden" id="drawer" onclick="closeDrawer(event)"><div class="drawerContent" onclick="event.stopPropagation()">
+ <div class="drawerTop"><strong>Your profile</strong><button class="secondary" onclick="closeDrawer()">✕</button></div>
+ <div style="display:flex;gap:12px;align-items:center;margin:18px 0"><div class="avatar">👤</div><div><strong id="profileName">Guest learner</strong><div id="profileBadge"></div></div></div>
+ <p class="muted">Contact information</p><div id="profileContact">Anotida Chiguvare<br>+263 784 476 973<br>Chegutu, Zimbabwe</div>
+ <button class="secondary" style="width:100%;margin-top:14px" onclick="editProfile()">Edit profile</button>
+ <hr style="border:0;border-top:1px solid #eee;margin:20px 0">
+ <button class="secondary" style="width:100%;margin:6px 0" onclick="showSection('premium');closeDrawer()">Premium / activation</button>
+ <button class="secondary" style="width:100%;margin:6px 0" onclick="showSection('community');closeDrawer()">Community</button>
+ <button class="secondary" style="width:100%;margin:6px 0" onclick="showSection('admin');closeDrawer()">⚙️ Admin Dashboard</button>
+ <button class="secondary" style="width:100%;margin:6px 0" onclick="showSection('contact');closeDrawer()">Contact us</button>
+ <button class="secondary" style="width:100%;margin:6px 0" onclick="showSection('home');closeDrawer()">Home</button>
+ </div></div>
+<main>
+<section id="home">
+ <div class="panel" id="accountPanel">
+  <h2>Learner account ☁️</h2><p class="muted">Sign in to save your progress online and access it across devices.</p>
+  <div id="authStatus" class="notice">Firebase connection initializing…</div>
+  <div id="authForm"><input id="authName" placeholder="Your name (for registration)"><input id="authEmail" type="email" placeholder="Email address"><input id="authPassword" type="password" placeholder="Password (6+ characters)"><div class="grid"><button class="primary" onclick="registerAccount()">Create account</button><button class="secondary" onclick="loginAccount()">Sign in</button></div><button class="secondary" style="width:100%;margin-top:8px" onclick="googleLogin()">Continue with Google</button></div>
+  <button id="logoutBtn" class="secondary hidden" style="width:100%;margin-top:8px" onclick="logoutAccount()">Sign out</button>
+ </div>
+ <div class="grid">
+  <button class="card tile" onclick="showSection('tests')"><span class="ico">📝</span><strong>Practice Tests</strong><span class="muted">50 tests · 20 questions each</span></button>
+  <button class="card tile" onclick="showSection('signs')"><span class="ico">🚧</span><strong>Road signs</strong><span class="muted">Classes & notes</span></button>
+  <button class="card tile" onclick="showSection('community')"><span class="ico">💬</span><strong>Community</strong><span class="muted">Comment, like & follow</span></button>
+  <button class="card tile" onclick="showSection('premium')"><span class="ico">⭐</span><strong>Premium access</strong><span class="muted">Lifetime unlock options</span></button>
+ </div>
+ <div class="panel"><h3>Keep learning</h3><p class="muted">Start with road signs, then test what you've learned. These practice questions are examples, not official exam papers.</p><button class="primary" onclick="showSection('tests')">Start a test</button></div>
+</section>
+
+<section id="tests" class="hidden">
+ <div class="panel"><button class="secondary" onclick="showSection('home')">← Back</button><h2>Practice tests</h2><p class="muted">Each practice test has 20 questions. The question set is a demo pool. Signed-in learners have their scores saved online.</p><div class="list" id="testList"></div></div>
+</section>
+<section id="quiz" class="hidden">
+ <div class="panel"><button class="secondary" onclick="showSection('tests')">← Tests</button><h2 id="quizTitle">Test</h2><div class="progress"><div id="progressFill"></div></div><div id="quizBody"></div></div>
+</section>
+<section id="signs" class="hidden">
+ <div class="panel"><button class="secondary" onclick="showSection('home')">← Back</button><h2>Road signs & notes</h2><p class="muted">Choose a sign class. In this demo, the first 3 classes are free.</p><div id="signClassList" class="list"></div></div>
+</section>
+<section id="signNotes" class="hidden">
+ <div class="panel"><button class="secondary" onclick="showSection('signs')">← Classes</button><div id="notesContent"></div></div>
+</section>
+<section id="premium" class="hidden">
+ <div class="panel"><button class="secondary" onclick="showSection('home')">← Back</button><h2>Premium lifetime access ⭐</h2><p>Unlock all road-sign notes and premium learning features.</p>
+ <div class="grid"><div class="card"><h3>$3 lifetime</h3><p class="muted">Starter premium unlock</p><button class="primary" onclick="choosePremium(3)">Choose $3</button></div><div class="card"><h3>$5 lifetime</h3><p class="muted">Full premium unlock</p><button class="primary" onclick="choosePremium(5)">Choose $5</button></div></div>
+ <div class="notice">Payment is not connected in this prototype. Do not send money through this demo.</div>
+ <h3>Enter activation code</h3><input id="activationInput" placeholder="Enter your activation code"><button class="primary" onclick="activateCode()">Activate</button><p id="activationMessage"></p>
+ </div>
+</section>
+<section id="contact" class="hidden">
+ <div class="panel"><button class="secondary" onclick="showSection('home')">← Back</button><h2>Contact Us</h2>
+ <div class="card"><h3>Anotida Chiguvare</h3><p>📍 Chegutu, Zimbabwe</p><p>📞 +263 784 476 973</p><a href="tel:+263784476973"><button class="primary">Call contact</button></a></div>
+ <p class="muted">For app support, questions, driving-paper submissions, or activation codes, contact the app administrator.</p>
+ </div>
+</section>
+
+<section id="admin" class="hidden">
+ <div class="panel"><button class="secondary" onclick="showSection('home')">← Home</button><h2>⚙️ Admin Dashboard</h2>
+ <div class="adminWarning"><strong>Prototype notice:</strong> This dashboard is still local-only. Generated codes and questions are stored in this browser and are NOT shared online or securely validated. Admin authorization and code activation require a trusted backend before launch.</div>
+ <div class="grid" style="margin-top:12px"><div class="adminStat"><strong id="adminCodeCount">0</strong><br><span class="muted">Codes created</span></div><div class="adminStat"><strong id="adminQuestionCount">0</strong><br><span class="muted">Question bank</span></div></div>
+ <div class="adminGrid">
+  <div class="card"><h3>Generate activation code</h3><label>Lifetime package</label><select id="codePackage"><option value="3">$3 Starter</option><option value="5">$5 Full</option></select><button class="primary" onclick="generateActivationCode()">Generate code</button><p id="newCodeMessage"></p><div id="activationCodes"></div></div>
+  <div class="card adminForm"><h3>Add quiz question</h3><label>Question</label><textarea id="adminQuestion" rows="3" placeholder="Enter the question"></textarea><label>Option A</label><input id="adminA" placeholder="Answer A"><label>Option B</label><input id="adminB" placeholder="Answer B"><label>Option C</label><input id="adminC" placeholder="Answer C"><label>Option D</label><input id="adminD" placeholder="Answer D"><label>Correct answer</label><select id="adminCorrect"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select><button class="primary" onclick="addAdminQuestion()">Save question</button><p id="questionMessage"></p></div>
+ </div>
+ <div class="card"><h3>Question bank</h3><p class="muted">Questions added here are saved locally only (not synced to Firebase yet).</p><div id="adminQuestionList"></div><button class="danger" onclick="clearAdminQuestions()">Delete added questions</button></div>
+ <div class="card"><h3>Local learner profile</h3><p id="adminLearnerInfo"></p><button class="secondary" onclick="resetLocalPremium()">Reset premium on this device</button></div>
+ </div>
+</section>
+<section id="community" class="hidden">
+ <div class="panel"><button class="secondary" onclick="showSection('home')">← Back</button><h2>Community</h2><p class="muted">Share study tips and discuss road rules respectfully.</p>
+ <div id="commentForm"></div><div id="comments"></div></div>
+</section>
+</main>
+<footer>Learning prototype · Verify road rules with official Zimbabwe sources.</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCvjpWBSuBKQfoD1lItpVwZhOZFs0Mkuhg",
+  authDomain: "zim-driving-prep.firebaseapp.com",
+  projectId: "zim-driving-prep",
+  storageBucket: "zim-driving-prep.firebasestorage.app",
+  messagingSenderId: "580339798491",
+  appId: "1:580339798491:web:167a2bdbfb924ae49297fe",
+  measurementId: "G-WEKS9BRLW1"
+};
+let firebaseReady=false, auth=null, db=null, currentAuthUser=null, commentsUnsubscribe=null;
+try { firebase.initializeApp(firebaseConfig); auth=firebase.auth(); db=firebase.firestore(); firebaseReady=true; } catch(e) { console.error(e); }
+const DEMO_CODE = "ZDP-DEMO-2026"; // Prototype only; use a server for secure activation.
+const classes=[
+ {name:"Class A — Warning signs",icon:"⚠️",notes:"Warning signs alert drivers to hazards or unusual road conditions ahead. Reduce speed, observe the sign carefully, and be ready to respond safely. Examples include bends, junctions, pedestrian crossings, steep hills, and roadworks."},
+ {name:"Class B — Regulatory signs",icon:"⛔",notes:"Regulatory signs give instructions, restrictions, or prohibitions that road users must obey. Examples include STOP, GIVE WAY, speed limits, no entry, and restrictions on turning or overtaking."},
+ {name:"Class C — Guidance / information signs",icon:"🧭",notes:"Information and guidance signs help drivers navigate. They may show destinations, routes, parking, services, or road layout. Read them early and plan lane choices safely."},
+ {name:"Class D — Road markings",icon:"🛣️",notes:"Road markings guide road users, separate traffic, show stopping areas, and communicate restrictions. Observe lane lines, stop lines, arrows, pedestrian crossings, and painted instructions."},
+ {name:"Class E — Traffic signals",icon:"🚦",notes:"Traffic signals control movement at intersections and crossings. Follow signal indications and do not enter an intersection if it is blocked."},
+ {name:"Class F — Temporary road signs",icon:"🚧",notes:"Temporary signs are used for roadworks, incidents, diversions, or changing conditions. Follow instructions and take extra care around workers."},
+ {name:"Class G — Pedestrian signs",icon:"🚶",notes:"Pedestrian-related signs warn of or direct drivers around pedestrian activity. Slow down near schools, crossings, bus stops, and busy footpaths."},
+ {name:"Class H — Railway signs",icon:"🚆",notes:"Railway signs warn of railway crossings. Approach carefully, obey signals and barriers, and never cross when it is unsafe."},
+ {name:"Class I — Direction signs",icon:"➡️",notes:"Direction signs identify routes, destinations, and junction directions. Check them early and avoid sudden lane changes."},
+ {name:"Class J — Special / supplementary signs",icon:"ℹ️",notes:"Supplementary panels add details such as distance, time, vehicle type, or conditions applying to another sign. Read the full sign combination."}
+];
+let questions=[
+ {q:"What should you do at a STOP sign?",a:["Stop completely and proceed only when safe","Slow down but keep moving","Sound the horn and continue","Stop only if another vehicle is coming"],c:0},
+ {q:"A red traffic light means:",a:["Proceed carefully","Stop","Speed up to clear it","Give way only to pedestrians"],c:1},
+ {q:"When approaching a pedestrian crossing, you should:",a:["Increase speed","Watch for pedestrians and be ready to stop","Overtake immediately","Use the horn continuously"],c:1},
+ {q:"Why should you leave a safe following distance?",a:["To prevent rear-end collisions","To make others overtake","To save fuel only","To block lane changes"],c:0},
+ {q:"Before changing lanes, you should:",a:["Signal, check mirrors and blind spots","Turn suddenly","Only check the mirror","Brake sharply"],c:0},
+ {q:"A warning sign generally tells you:",a:["A hazard may be ahead","You have right of way always","Parking is free","The road is closed"],c:0},
+ {q:"At a GIVE WAY sign, you should:",a:["Yield to traffic with priority and proceed when safe","Always stop for 5 minutes","Ignore if you are late","Accelerate"],c:0},
+ {q:"When driving in rain, it is safer to:",a:["Increase following distance and reduce speed","Drive close behind","Use high speed","Brake suddenly"],c:0},
+ {q:"What is the safest response if an emergency vehicle approaches with warning signals?",a:["Make way safely as required","Race it","Stop in the middle of a junction","Follow it closely"],c:0},
+ {q:"Why should you avoid using a phone while driving?",a:["It distracts you from driving","It improves concentration","It helps judge speed","It is required"],c:0},
+ {q:"At night, you should:",a:["Use lights appropriately and avoid dazzling others","Drive without lights","Look directly at oncoming headlights","Always use high beam"],c:0},
+ {q:"A solid line marking may indicate:",a:["A restriction on crossing or changing lanes","A place to park","A pedestrian path always","A speed limit"],c:0},
+ {q:"When reversing, you should:",a:["Check all around and reverse slowly","Rely only on mirrors","Reverse quickly","Assume the path is clear"],c:0},
+ {q:"If your vehicle begins to skid, avoid:",a:["Sudden harsh braking or steering","Keeping calm","Looking where you want to go","Gentle control"],c:0},
+ {q:"At a railway crossing, you should:",a:["Obey crossing signals and ensure it is safe","Cross when the barrier is down","Stop on the tracks","Race the train"],c:0},
+ {q:"A safe driver should adjust speed according to:",a:["Road, weather, visibility and traffic","Only the posted maximum","Their mood","The vehicle behind"],c:0},
+ {q:"When parking, you should ensure:",a:["You do not obstruct traffic or create danger","The car blocks a crossing","You park on a blind bend","You ignore signs"],c:0},
+ {q:"Before starting a trip, it is wise to check:",a:["Vehicle condition and safety essentials","Only the radio","Only the paint","Nothing"],c:0},
+ {q:"If visibility is poor, you should:",a:["Slow down and use appropriate lights","Speed up","Follow very closely","Turn lights off"],c:0},
+ {q:"The purpose of road signs is to:",a:["Communicate warnings, rules and guidance","Decorate roads","Replace safe driving","Guarantee roads are empty"],c:0}
+];
+let adminQuestions = (()=>{try{return JSON.parse(localStorage.getItem("zdpAdminQuestions")||"[]")}catch{return []}})();
+questions = questions.concat(adminQuestions);
+let activationCodes = (()=>{try{return JSON.parse(localStorage.getItem("zdpActivationCodes")||"[]")}catch{return []}})();
+// Persist prototype profile and premium state on this device.
+const savedUser = (() => { try { return JSON.parse(localStorage.getItem("zdpUser") || "null"); } catch { return null; } })();
+let user = savedUser || {name:"Guest learner", contact:"", premium:false, creator:false};
+let comments = (() => { try { return JSON.parse(localStorage.getItem("zdpComments") || "[]"); } catch { return []; } })();
+let activeTest=1, questionIndex=0, score=0, chosenPremium=0, testQuestions=[];
+function saveUser(){ try { localStorage.setItem("zdpUser", JSON.stringify(user)); } catch(e) {} }
+function showSection(id){ const section=document.getElementById(id); if(!section)return; document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden")); section.classList.remove("hidden"); if(id==="tests")renderTests(); if(id==="signs")renderClasses(); if(id==="community")renderCommunity(); if(id==="admin")renderAdmin(); updateProfile(); }
+function openDrawer(){document.getElementById("drawer").classList.remove("hidden");}
+function closeDrawer(e){if(!e||e.target.id==="drawer")document.getElementById("drawer").classList.add("hidden");}
+function updateProfile(){document.getElementById("profileName").textContent=user.name;document.getElementById("profileContact").textContent=user.contact||"Not set";document.getElementById("profileBadge").innerHTML=user.creator?'<span class="badge creator">CREATOR</span>':user.premium?'<span class="badge premium">PREMIUM</span>':"";}
+function editProfile(){let n=prompt("Your name:",user.name);if(n!==null&&n.trim())user.name=n.trim();let c=prompt("Contact information (optional):",user.contact);if(c!==null)user.contact=c.trim();saveUser();updateProfile();}
+
+function authMessage(msg, good=false){const el=document.getElementById("authStatus");if(el){el.textContent=msg;el.className=good?"notice":"adminWarning";}}
+function registerAccount(){if(!firebaseReady){authMessage("Firebase could not initialize. Check your internet and app config.");return;}const name=document.getElementById("authName").value.trim(),email=document.getElementById("authEmail").value.trim(),pass=document.getElementById("authPassword").value;if(!name||!email||pass.length<6){authMessage("Enter your name, a valid email, and a password of at least 6 characters.");return;}auth.createUserWithEmailAndPassword(email,pass).then(async cred=>{await cred.user.updateProfile({displayName:name});await saveCloudProfile(cred.user);authMessage("Account created and signed in!",true);}).catch(e=>authMessage(e.message));}
+function loginAccount(){if(!firebaseReady){authMessage("Firebase could not initialize. Check internet connection.");return;}const email=document.getElementById("authEmail").value.trim(),pass=document.getElementById("authPassword").value;if(!email||!pass){authMessage("Enter your email and password.");return;}auth.signInWithEmailAndPassword(email,pass).then(()=>authMessage("Signed in successfully.",true)).catch(e=>authMessage(e.message));}
+function googleLogin(){if(!firebaseReady){authMessage("Firebase could not initialize.");return;}const provider=new firebase.auth.GoogleAuthProvider();auth.signInWithRedirect(provider).catch(e=>authMessage(e.message));}
+function logoutAccount(){if(auth)auth.signOut().then(()=>authMessage("You are signed out."));}
+async function saveCloudProfile(au){if(!db||!au)return;const profile={uid:au.uid,displayName:au.displayName||user.name||"Learner",email:au.email||"",updatedAt:firebase.firestore.FieldValue.serverTimestamp()};await db.collection("users").doc(au.uid).set(profile,{merge:true});}
+function authStateChanged(au){currentAuthUser=au;const form=document.getElementById("authForm"),logout=document.getElementById("logoutBtn");if(au){if(form)form.classList.add("hidden");if(logout)logout.classList.remove("hidden");user.name=au.displayName||au.email||"Learner";user.contact=au.email||user.contact;saveUser();updateProfile();saveCloudProfile(au).catch(e=>console.warn("Profile save:",e));authMessage("Signed in as "+(au.email||au.displayName)+". Your profile is online.",true);subscribeCloudComments();}else{if(form)form.classList.remove("hidden");if(logout)logout.classList.add("hidden");if(commentsUnsubscribe){commentsUnsubscribe();commentsUnsubscribe=null;}authMessage(firebaseReady?"Sign in or create an account to sync progress and community posts.":"Firebase setup error. Check internet/config.");}}
+function saveQuizResult(scoreValue,testNo){if(!currentAuthUser||!db)return;db.collection("users").doc(currentAuthUser.uid).collection("results").add({testNumber:testNo,score:scoreValue,total:20,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>authMessage("Quiz result saved online!",true)).catch(e=>console.warn("Result save failed",e));}
+function subscribeCloudComments(){if(!currentAuthUser||!db)return;if(commentsUnsubscribe)commentsUnsubscribe();commentsUnsubscribe=db.collection("communityPosts").orderBy("createdAt","desc").limit(50).onSnapshot(snapshot=>{comments=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));renderCommunity();},err=>{console.warn(err);});}
+function renderAdmin(){const countEl=document.getElementById("adminCodeCount");if(countEl)countEl.textContent=activationCodes.length;const qCount=document.getElementById("adminQuestionCount");if(qCount)qCount.textContent=questions.length;const list=document.getElementById("activationCodes");if(list)list.innerHTML=activationCodes.length?activationCodes.slice().reverse().map(x=>`<div class="adminCode"><code>${escapeHtml(x.code)}</code><span>$${x.amount}</span><span class="badge ${x.used?"":"creator"}">${x.used?"USED":"ACTIVE"}</span><button class="smallBtn" onclick="copyActivation('${x.code}')">Copy</button></div>`).join(""):`<p class="muted">No codes created yet.</p>`;const qList=document.getElementById("adminQuestionList");if(qList)qList.innerHTML=adminQuestions.length?adminQuestions.map((q,i)=>`<div class="comment"><strong>${i+1}. ${escapeHtml(q.q)}</strong><p class="muted">Correct answer: ${escapeHtml(q.a[q.c])}</p></div>`).join(""):`<p class="muted">No administrator-added questions yet.</p>`;const learner=document.getElementById("adminLearnerInfo");if(learner)learner.textContent=`Current local profile: ${user.name} · Premium: ${user.premium?"Yes":"No"}${user.premiumPlan?" · Plan $"+user.premiumPlan:""}`;}
+function generateActivationCode(){const amount=Number(document.getElementById("codePackage").value);const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let code="ZDP-";for(let i=0;i<8;i++)code+=chars[Math.floor(Math.random()*chars.length)];const record={code,amount,used:false,createdAt:new Date().toISOString()};activationCodes.push(record);localStorage.setItem("zdpActivationCodes",JSON.stringify(activationCodes));document.getElementById("newCodeMessage").textContent=`New $${amount} lifetime code: ${code}`;renderAdmin();}
+function copyActivation(code){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(()=>alert("Code copied: "+code)).catch(()=>alert("Activation code: "+code));}else alert("Activation code: "+code);}
+function addAdminQuestion(){const q=document.getElementById("adminQuestion").value.trim();const a=["adminA","adminB","adminC","adminD"].map(id=>document.getElementById(id).value.trim());const c=Number(document.getElementById("adminCorrect").value);if(!q||a.some(x=>!x)){document.getElementById("questionMessage").textContent="Please fill in the question and all four answers.";return;}const item={q,a,c};adminQuestions.push(item);localStorage.setItem("zdpAdminQuestions",JSON.stringify(adminQuestions));questions.push(item);document.getElementById("questionMessage").textContent="Question saved to this device.";["adminQuestion","adminA","adminB","adminC","adminD"].forEach(id=>document.getElementById(id).value="");renderAdmin();}
+function clearAdminQuestions(){if(!confirm("Delete all questions you added in this admin dashboard?"))return;adminQuestions=[];localStorage.removeItem("zdpAdminQuestions");questions=questions.filter(q=>!adminQuestions.includes(q));const baseQuestions=questions.slice(0,20);questions=baseQuestions;renderAdmin();}
+function resetLocalPremium(){if(!confirm("Reset premium status for the current device profile?"))return;user.premium=false;delete user.premiumPlan;saveUser();updateProfile();renderAdmin();}
+
+function renderTests(){let el=document.getElementById("testList");el.innerHTML="";for(let i=1;i<=50;i++){let b=document.createElement("button");b.className="secondary";b.innerHTML=`🚘 Practice Test ${i} <span class="muted">· 20 questions</span>`;b.onclick=()=>startTest(i);el.appendChild(b);}}
+function shuffle(items){const arr=items.slice();for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+function startTest(n){activeTest=n;questionIndex=0;score=0;testQuestions=shuffle(questions).slice(0,20).map(q=>({...q,a:shuffle(q.a.map((answer,i)=>({answer,correct:i===q.c}))).map(x=>x.answer),c:0}));testQuestions=testQuestions.map(q=>{const original=questions.find(orig=>orig.q===q.q);const correctText=original.a[original.c];q.c=q.a.indexOf(correctText);return q;});showSection("quiz");renderQuestion();}
+function renderQuestion(){const q=testQuestions[questionIndex];if(!q){showResults();return;}document.getElementById("quizTitle").textContent=`Practice Test ${activeTest} · ${questionIndex+1}/20`;document.getElementById("progressFill").style.width=((questionIndex+1)/20*100)+"%";const body=document.getElementById("quizBody");body.innerHTML=`<div class="question">${escapeHtml(q.q)}</div>`;q.a.forEach((answer,i)=>{const btn=document.createElement("button");btn.className="answer";btn.textContent=String.fromCharCode(65+i)+". "+answer;btn.onclick=()=>{if(i===q.c){score++;btn.classList.add("correct");}else{btn.classList.add("wrong");const correct=body.querySelectorAll(".answer")[q.c];if(correct)correct.classList.add("correct");}Array.from(body.querySelectorAll(".answer")).forEach(x=>x.disabled=true);const next=document.createElement("button");next.className="primary";next.style.marginTop="12px";next.textContent=questionIndex===19?"See results":"Next question";next.onclick=()=>{questionIndex++;if(questionIndex>=20)showResults();else renderQuestion();};body.appendChild(next);};body.appendChild(btn);});}
+function showResults(){saveQuizResult(score,activeTest);const body=document.getElementById("quizBody");body.innerHTML=`<h3>Test complete!</h3><p>You scored <strong>${score} / 20</strong>.</p><p>${score>=16?"Good work! Keep practicing.":"Keep studying and try another practice test."}</p><button class="primary" onclick="showSection('tests')">Back to tests</button> <button class="secondary" onclick="startTest(${activeTest})">Try again</button>`;document.getElementById("progressFill").style.width="100%";}
+function renderClasses(){let box=document.getElementById("signClassList");box.innerHTML="";classes.forEach((cl,i)=>{let b=document.createElement("button");b.className="secondary";b.textContent=`${cl.icon} ${cl.name} ${i<3?"— FREE":"— 🔒 PREMIUM"}`;b.onclick=()=>{if(i>=3&&!user.premium){showSection("premium");return;}document.getElementById("notesContent").innerHTML=`<button class="secondary" onclick="showSection('signs')">← Classes</button><h2>${escapeHtml(cl.name)}</h2><p style="font-size:44px">${cl.icon}</p><p>${escapeHtml(cl.notes)}</p><div class="notice">These notes are introductory. Confirm official sign meanings and road rules from current Zimbabwe materials.</div>`;showSection("signNotes");};box.appendChild(b);});}
+function choosePremium(amount){chosenPremium=amount;document.getElementById("activationMessage").textContent=`You selected $${amount} lifetime. Payment is not connected in this prototype; request an activation code from the administrator.`;}
+function activateCode(){document.getElementById("activationMessage").textContent="Online premium code validation is not yet connected. Please contact the app administrator; this page will not activate demo or browser-only codes.";}
+function renderCommunity(){const form=document.getElementById("commentForm");form.innerHTML=user.name==="Guest learner"?`<button class="primary" onclick="editProfile();renderCommunity()">Set your name to comment</button>`:`<textarea id="commentText" placeholder="Share a driving-study tip or ask a question..."></textarea><button class="primary" onclick="postComment()">Post comment</button><p class="muted">Creator and Premium badges are shown next to profiles.</p>`;const list=document.getElementById("comments");list.innerHTML=comments.length?comments.map((c,i)=>`<div class="comment"><div class="commentHeader">${escapeHtml(c.name)} ${c.creator?'<span class="badge creator">CREATOR</span>':c.premium?'<span class="badge premium">PREMIUM</span>':''}</div><p>${escapeHtml(c.text)}</p><button class="like" onclick="likeComment(${i})">❤️ ${c.likes||0} Like</button> <button class="like" onclick="followUser(${i})">＋ Follow</button></div>`).join(""):`<p class="muted">No comments yet. Be the first to share a helpful tip.</p>`;}
+function postComment(){const el=document.getElementById("commentText");const t=el?el.value.trim():"";if(!t)return;if(currentAuthUser&&db){db.collection("communityPosts").add({uid:currentAuthUser.uid,name:currentAuthUser.displayName||currentAuthUser.email||user.name,text:t,likes:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>{el.value="";}).catch(e=>alert("Post failed: "+e.message));return;}comments.unshift({name:user.name,text:t,creator:user.creator,premium:user.premium,likes:0,followed:false});saveComments();renderCommunity();}
+function likeComment(i){if(!comments[i])return;const c=comments[i];if(c.id&&db&&currentAuthUser){db.collection("communityPosts").doc(c.id).update({likes:firebase.firestore.FieldValue.increment(1)}).catch(e=>alert("Like failed: "+e.message));return;}c.likes=(c.likes||0)+1;saveComments();renderCommunity();}
+function followUser(i){if(!comments[i])return;comments[i].followed=!comments[i].followed;saveComments();renderCommunity();}
+function saveComments(){try{localStorage.setItem("zdpComments",JSON.stringify(comments));}catch(e){alert("Could not save community data on this browser.");}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+renderTests();updateProfile();
+if(firebaseReady){auth.getRedirectResult().catch(e=>authMessage(e.message));auth.onAuthStateChanged(authStateChanged);}else authMessage("Firebase initialization failed. Verify config and network.");
+</script>
+</body>
+</html>
