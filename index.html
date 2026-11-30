@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZIM VID DRIVE PRO — Official Prep & Community</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --navy: #0f172a;
+            --navy-2: #1e293b;
+            --amber: #f59e0b;
+            --amber-2: #d97706;
+            --green: #16a34a;
+            --green-2: #15803d;
+            --red: #dc2626;
+            --blue: #2563eb;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .topbar {
+            background: var(--navy);
+            color: #fff;
+            padding: 0.8rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--amber);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .signal-housing {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            background: #020617;
+            padding: 4px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+        }
+
+        .bulb {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        .bulb.red { background: #ef4444; }
+        .bulb.amber { background: #f59e0b; }
+        .bulb.green { background: #22c55e; }
+
+        .brand-title {
+            font-weight: 800;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pro-tag {
+            background: var(--amber);
+            color: var(--navy);
+            font-size: 0.65rem;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-weight: 900;
+        }
+
+        .brand-sub {
+            font-size: 0.7rem;
+            color: #cbd5e1;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chip-status {
+            background: var(--navy-2);
+            color: #f8fafc;
+            border: 1px solid #334155;
+            padding: 6px 10px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .chip-status.active-pro {
+            background: rgba(245, 158, 11, 0.2);
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        .menu-btn {
+            background: var(--amber);
+            color: var(--navy);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            font-size: 1.15rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.65);
+            z-index: 200;
+        }
+
+        .side-drawer {
+            position: fixed;
+            top: 0;
+            right: -330px;
+            width: 310px;
+            max-width: 88vw;
+            height: 100vh;
+            background: #fff;
+            z-index: 250;
+            padding: 1.15rem;
+            overflow-y: auto;
+            box-shadow: -8px 0 28px rgba(0, 0, 0, 0.25);
+            transition: right 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 0.95rem;
+        }
+
+        .side-drawer.open {
+            right: 0;
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.65rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: var(--muted);
+        }
+
+        .profile-card {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            background: #f8fafc;
+            padding: 0.8rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .avatar-ring {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: var(--amber);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .name-badge-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .profile-name {
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+
+        .plan-pill {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 99px;
+            margin-top: 2px;
+        }
+
+        .plan-pill.free { background: #e2e8f0; color: #334155; }
+        .plan-pill.pro { background: #fef3c7; color: #92400e; }
+
+        .follow-line {
+            font-size: 0.74rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .drawer-block {
+            border-top: 1px solid var(--border);
+            padding-top: 0.8rem;
+        }
+
+        .drawer-block h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .tier-row {
+            display: flex;
+            gap: 6px;
+            margin: 0.45rem 0;
+        }
+
+        .tier-tag {
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: #e2e8f0;
+        }
+
+        .tier-tag.gold {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .earn-card {
+            background: #f0fdf4;
+            padding: 0.8rem;
+            border-radius: 10px;
+            border: 1px solid #bbf7d0;
+        }
+
+        .support-card {
+            background: #f8fafc;
+            padding: 0.8rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            font-size: 0.85rem;
+        }
+
+        .support-card a {
+            color: var(--green-2);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .user-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            font-size: 0.66rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 99px;
+            text-transform: uppercase;
+        }
+
+        .user-badge.creator {
+            background: var(--navy);
+            color: var(--amber);
+            border: 1px solid var(--amber);
+        }
+
+        .user-badge.premium {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #f59e0b;
+        }
+
+        .tab-bar {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            padding: 0.55rem 1rem;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            color: var(--navy);
+            padding: 8px 14px;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: var(--navy);
+            color: var(--amber);
+            border-color: var(--navy);
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 1.1rem auto;
+            padding: 0 1rem;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+            color: #fff;
+            border-radius: 14px;
+            padding: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.18);
+            color: var(--amber);
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 99px;
+            margin-bottom: 0.55rem;
+        }
+
+        .hero-text h1 {
+            font-size: 1.5rem;
+            line-height: 1.25;
+            margin-bottom: 0.45rem;
+        }
+
+        .hero-text p {
+            color: #cbd5e1;
+            font-size: 0.88rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .officer-stage {
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .stat-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.85rem;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 0.74rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .stat-val {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .green-txt { color: var(--green); }
+        .amber-txt { color: var(--amber-2); }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 0.9rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.15rem;
+            color: var(--navy);
+        }
+
+        .btn {
+            padding: 9px 14px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.86rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .btn-sm { padding: 7px 11px; font-size: 0.78rem; }
+        .full-width { width: 100%; }
+
+        .btn-amber { background: var(--amber); color: var(--navy); }
+        .btn-amber:hover { background: var(--amber-2); color: #fff; }
+
+        .btn-navy { background: var(--navy); color: #fff; }
+        .btn-navy:hover { background: var(--navy-2); }
+
+        .btn-green { background: var(--green); color: #fff; }
+        .btn-green:hover { background: var(--green-2); }
+
+        .btn-white { background: #fff; color: var(--navy); }
+
+        .btn-outline {
+            background: #fff;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .inline-row {
+            display: flex;
+            gap: 6px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        textarea {
+            width: 100%;
+            padding: 9px 11px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.88rem;
+            outline: none;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--amber);
+        }
+
+        .tests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(142px, 1fr));
+            gap: 0.8rem;
+        }
+
+        .test-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.85rem;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.15s, border-color 0.2s;
+        }
+
+        .test-card:hover {
+            border-color: var(--amber);
+            transform: translateY(-2px);
+        }
+
+        .test-card.locked {
+            background: #f8fafc;
+        }
+
+        .test-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.35rem;
+        }
+
+        .test-title {
+            font-weight: 800;
+            font-size: 0.92rem;
+            color: var(--navy);
+        }
+
+        .tag {
+            font-size: 0.66rem;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 5px;
+        }
+        .tag.free { background: #dcfce7; color: #166534; }
+        .tag.pro { background: #fee2e2; color: #991b1b; }
+        .tag.open { background: #fef3c7; color: #92400e; }
+
+        .test-sub {
+            font-size: 0.76rem;
+            color: var(--muted);
+        }
+
+        .class-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 0.9rem;
+        }
+
+        .class-tab {
+            background: #fff;
+            border: 2px solid var(--border);
+            color: var(--navy);
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.86rem;
+            cursor: pointer;
+        }
+
+        .class-tab.active {
+            background: var(--amber);
+            border-color: var(--amber-2);
+        }
+
+        .notes-panel {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--navy);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .notes-panel h3 {
+            font-size: 1rem;
+            color: var(--navy);
+            margin-bottom: 0.4rem;
+        }
+
+        .notes-bullets {
+            margin-left: 1.15rem;
+            font-size: 0.87rem;
+            color: #334155;
+        }
+
+        .notes-bullets li {
+            margin-bottom: 0.25rem;
+        }
+
+        .signs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.95rem;
+        }
+
+        .sign-tile {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .sign-tile.locked {
+            cursor: pointer;
+        }
+
+        .sign-art {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.55rem;
+        }
+
+        .sign-tile h4 {
+            font-size: 0.94rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .sign-tile p {
+            font-size: 0.81rem;
+            color: var(--muted);
+        }
+
+        .sign-lock-cover {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.85);
+            color: #fff;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 1rem;
+        }
+
+        .sign-lock-cover i {
+            font-size: 1.35rem;
+            color: var(--amber);
+        }
+
+        .community-shell {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .feed-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 6px;
+        }
+
+        .filter-btn {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            padding: 5px 12px;
+            border-radius: 99px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: var(--navy);
+            color: #fff;
+        }
+
+        .composer-box {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 1.1rem;
+        }
+
+        .composer-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .posts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .post-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.9rem;
+        }
+
+        .post-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 0.4rem;
+        }
+
+        .author-line {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .author-name {
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        .post-body {
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .post-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .micro-btn {
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .micro-btn.liked { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
+        .micro-btn.following { background: #dcfce7; border-color: #86efac; color: #166534; }
+
+        .replies-box {
+            margin-top: 0.65rem;
+            padding-top: 0.6rem;
+            border-top: 1px dashed var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .reply-item {
+            background: #fff;
+            padding: 6px 9px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            border: 1px solid var(--border);
+        }
+
+        .reply-form {
+            display: flex;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .reply-form input {
+            padding: 6px 9px;
+            font-size: 0.8rem;
+        }
+
+        .exam-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 0.7rem;
+        }
+
+        .exam-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .exam-badge {
+            background: var(--navy);
+            color: var(--amber);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.85rem;
+        }
+
+        .timer-pill {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-weight: 800;
+            font-size: 0.82rem;
+        }
+
+        .score-pill {
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-size: 0.84rem;
+        }
+
+        .q-dots-bar {
+            display: flex;
+            gap: 5px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 0.8rem;
+        }
+
+        .q-dot {
+            min-width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: #fff;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .q-dot.current { border: 2px solid var(--navy); }
+        .q-dot.right { background: #dcfce7; border-color: var(--green); color: #166534; }
+        .q-dot.wrong { background: #fee2e2; border-color: var(--red); color: #991b1b; }
+
+        .exam-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.2rem;
+        }
+
+        .q-counter {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .exam-sign-preview {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .exam-question {
+            font-size: 1.08rem;
+            margin-bottom: 1rem;
+            color: var(--navy);
+        }
+
+        .exam-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .opt-btn {
+            width: 100%;
+            text-align: left;
+            padding: 0.85rem 1rem;
+            background: #f8fafc;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .opt-btn.correct { background: #dcfce7; border-color: var(--green); color: #14532d; }
+        .opt-btn.wrong { background: #fee2e2; border-color: var(--red); color: #7f1d1d; }
+
+        .exam-explanation {
+            margin-top: 0.9rem;
+            padding: 0.8rem;
+            border-radius: 8px;
+            background: #eff6ff;
+            border-left: 4px solid var(--blue);
+            font-size: 0.85rem;
+            color: #1e3a8a;
+        }
+
+        .exam-nav-footer {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .results-panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 2rem 1.2rem;
+            text-align: center;
+        }
+
+        .trophy-ring {
+            font-size: 2.6rem;
+            color: var(--amber);
+            margin-bottom: 0.4rem;
+        }
+
+        .final-dial {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: #fff;
+            border: 4px solid var(--amber);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem auto;
+            font-size: 2rem;
+            font-weight: 900;
+        }
+
+        .final-dial small {
+            font-size: 1rem;
+            color: #cbd5e1;
+        }
+
+        .verdict-banner {
+            font-weight: 800;
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .results-btns {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.78);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 300;
+        }
+
+        .modal-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 1.4rem;
+            width: 100%;
+            max-width: 430px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--muted);
+        }
+
+        .modal-pill {
+            display: inline-block;
+            background: var(--navy);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 5px;
+            margin-bottom: 0.45rem;
+        }
+
+        .modal-pill.gold { background: var(--amber); color: var(--navy); }
+        .modal-pill.navy { background: var(--navy); color: var(--amber); }
+
+        .field-group {
+            margin: 0.9rem 0;
+        }
+
+        .field-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin: 0.9rem 0;
+        }
+
+        .plan-box {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.8rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .plan-box.best {
+            border: 2px solid var(--amber);
+            background: #fffbeb;
+        }
+
+        .ribbon {
+            position: absolute;
+            top: -9px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--amber);
+            color: var(--navy);
+            font-size: 0.62rem;
+            font-weight: 900;
+            padding: 1px 7px;
+            border-radius: 99px;
+        }
+
+        .plan-price {
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        .plan-name { font-weight: 700; font-size: 0.86rem; }
+        .plan-note { font-size: 0.74rem; color: var(--muted); margin-bottom: 0.6rem; }
+
+        .redeem-form {
+            border-top: 1px solid var(--border);
+            padding-top: 0.85rem;
+        }
+
+        .redeem-form label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .modal-foot {
+            margin-top: 0.75rem;
+            font-size: 0.76rem;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .muted-sm {
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 1.2rem;
+            background: var(--navy);
+            color: #cbd5e1;
+            font-size: 0.78rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand" onclick="navigateTo('home')">
+            <div class="signal-housing" aria-hidden="true">
+                <span class="bulb red"></span>
+                <span class="bulb amber"></span>
+                <span class="bulb green"></span>
+            </div>
+            <div>
+                <div class="brand-title">ZIM VID DRIVE <span class="pro-tag">PRO</span></div>
+                <div class="brand-sub">Zimbabwe Provisional & Oral Exam Suite</div>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <button class="chip-status" id="header-plan-chip" onclick="openUnlockModal()">
+                <i class="fa-solid fa-lock"></i> Free Plan
+            </button>
+            <button class="menu-btn" onclick="toggleDrawer()" aria-label="Open Corner Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="drawer-backdrop hidden" id="drawer-backdrop" onclick="toggleDrawer()"></div>
+    <aside class="side-drawer" id="side-drawer">
+        <div class="drawer-header">
+            <h3><i class="fa-solid fa-id-badge"></i> Driver Account</h3>
+            <button class="close-btn" onclick="toggleDrawer()">&times;</button>
+        </div>
+
+        <div class="profile-card">
+            <div class="avatar-ring"><i class="fa-solid fa-user-shield"></i></div>
+            <div class="profile-meta">
+                <div class="name-badge-row">
+                    <span id="drawer-user-name" class="profile-name">Guest Learner</span>
+                    <span id="drawer-badges"></span>
+                </div>
+                <div id="drawer-plan-text" class="plan-pill free">Free Tier (Tests 1–3)</div>
+                <div class="follow-line" id="drawer-following-count">0 Following</div>
+            </div>
+        </div>
+
+        <div class="drawer-block">
+            <label for="drawer-name-input" class="field-label">Learner Login / Display Name</label>
+            <div class="inline-row">
+                <input type="text" id="drawer-name-input" placeholder="Enter your full name">
+                <button class="btn btn-navy" onclick="saveProfileName()">Save</button>
+            </div>
+            <button class="btn btn-outline btn-sm full-width" style="margin-top:8px;" onclick="openCreatorModal()">
+                <i class="fa-solid fa-star"></i> Creator Badge Login
+            </button>
+        </div>
+
+        <div class="drawer-block">
+            <h4><i class="fa-solid fa-crown"></i> Unlock All 50 Tests & Signs</h4>
+            <p class="muted-sm">Get an activation code via WhatsApp/EcoCash to unlock Tests 4–50, all road sign notes, and your Premium badge:</p>
+            <div class="tier-row">
+                <span class="tier-tag">$3 • 30 Days</span>
+                <span class="tier-tag gold">$5 • Lifetime</span>
+            </div>
+            <button class="btn btn-amber full-width" onclick="openUnlockModal(); toggleDrawer();">
+                <i class="fa-solid fa-key"></i> Enter Activation Code
+            </button>
+        </div>
+
+        <div class="drawer-block earn-card">
+            <h4><i class="fa-solid fa-sack-dollar"></i> Send Driving Papers & Earn $</h4>
+            <p class="muted-sm">Got clear, high-quality VID past exam papers or road sign sheets? Send them to us and earn cash per verified paper!</p>
+            <a href="https://wa.me/263784476973?text=Hello%20Anotida%2C%20I%20have%20high-quality%20Zimbabwe%20driving%20papers%20to%20submit%20and%20earn%20money." target="_blank" class="btn btn-green full-width">
+                <i class="fa-brands fa-whatsapp"></i> Submit Papers & Earn $
+            </a>
+        </div>
+
+        <div class="drawer-block support-card">
+            <h4><i class="fa-solid fa-headset"></i> Creator & Support Contact</h4>
+            <p><strong>Name:</strong> Anotida Chiguvare</p>
+            <p><strong>Phone:</strong> <a href="tel:+263784476973">+263784476973</a></p>
+            <a href="https://wa.me/263784476973?text=Hello%20Anotida%2C%20I%20need%20assistance%20with%20ZIM%20VID%20DRIVE%20PRO." target="_blank" class="btn btn-outline full-width" style="margin-top:8px;">
+                <i class="fa-brands fa-whatsapp"></i> Message on WhatsApp
+            </a>
+        </div>
+    </aside>
+
+    <nav class="tab-bar">
+        <button class="tab-btn active" id="tab-home" onclick="navigateTo('home')">
+            <i class="fa-solid fa-gauge-high"></i> Dashboard & Tests
+        </button>
+        <button class="tab-btn" id="tab-signs" onclick="navigateTo('signs')">
+            <i class="fa-solid fa-diamond-turn-right"></i> Road Signs
+        </button>
+        <button class="tab-btn" id="tab-community" onclick="navigateTo('community')">
+            <i class="fa-solid fa-comments"></i> Community
+        </button>
+    </nav>
+
+    <main class="container">
+
+        <section id="view-home">
+            <div class="hero-banner">
+                <div class="hero-text">
+                    <span class="eyebrow"><i class="fa-solid fa-traffic-light"></i> OFFICIAL HIGHWAY CODE SIMULATOR</span>
+                    <h1>Master Zimbabwe VID Rules & Pass First Attempt</h1>
+                    <p>50 timed exams (20 questions each), complete Class A–E road sign notes, and an active learner community.</p>
+                    <div class="hero-cta">
+                        <button class="btn btn-amber" onclick="startTest(1)">
+                            <i class="fa-solid fa-play"></i> Start Free Test #1
+                        </button>
+                        <button class="btn btn-white" onclick="navigateTo('signs')">
+                            <i class="fa-solid fa-diamond-turn-right"></i> Road Signs
+                        </button>
+                    </div>
+                </div>
+
+                <div class="officer-stage" title="Traffic Officer Directing Traffic">
+                    <svg viewBox="0 0 240 240" width="175" height="175" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#1e293b"/>
+                                <stop offset="100%" stop-color="#0f172a"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="120" cy="120" r="110" fill="url(#bgGrad)" stroke="#f59e0b" stroke-width="4"/>
+                        <path d="M22 178 Q120 156 218 178 L200 208 Q120 194 40 208 Z" fill="#334155"/>
+                        <rect x="65" y="182" width="18" height="6" rx="2" fill="#f8fafc"/>
+                        <rect x="111" y="180" width="18" height="6" rx="2" fill="#f8fafc"/>
+                        <rect x="157" y="182" width="18" height="6" rx="2" fill="#f8fafc"/>
+
+                        <rect x="90" y="104" width="60" height="68" rx="14" fill="#0f172a"/>
+                        <path d="M94 106 L146 106 L150 168 L90 168 Z" fill="#84cc16"/>
+                        <rect x="91" y="126" width="58" height="8" fill="#fef08a"/>
+                        <rect x="90" y="146" width="60" height="8" fill="#fef08a"/>
+                        <rect x="105" y="106" width="7" height="62" fill="#fef08a"/>
+                        <rect x="128" y="106" width="7" height="62" fill="#fef08a"/>
+
+                        <path d="M92 112 L50 82 L60 69 L98 100 Z" fill="#0f172a"/>
+                        <rect x="37" y="55" width="22" height="26" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+
+                        <path d="M148 112 L194 102 L197 118 L148 128 Z" fill="#0f172a"/>
+                        <rect x="193" y="99" width="26" height="19" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+
+                        <rect x="111" y="90" width="18" height="16" rx="5" fill="#6b4423"/>
+                        <circle cx="120" cy="73" r="23" fill="#7c4d25"/>
+                        <circle cx="112" cy="70" r="2.5" fill="#0f172a"/>
+                        <circle cx="128" cy="70" r="2.5" fill="#0f172a"/>
+                        <path d="M113 82 Q120 86 127 82" stroke="#0f172a" stroke-width="2" fill="none"/>
+                        <rect x="124" y="80" width="12" height="6" rx="2" fill="#e2e8f0"/>
+
+                        <path d="M93 58 Q120 35 147 58 L143 66 L97 66 Z" fill="#ffffff"/>
+                        <rect x="97" y="60" width="46" height="7" fill="#0f172a"/>
+                        <path d="M95 66 Q120 73 145 66 L138 71 Q120 76 102 71 Z" fill="#020617"/>
+                        <circle cx="120" cy="52" r="4.5" fill="#f59e0b"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-label">Tests Completed</span>
+                    <strong class="stat-val" id="stat-completed">0 / 50</strong>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Passed (16+/20)</span>
+                    <strong class="stat-val green-txt" id="stat-passed">0</strong>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Average Score</span>
+                    <strong class="stat-val" id="stat-avg">0%</strong>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Account Status</span>
+                    <strong class="stat-val amber-txt" id="stat-tier">Free</strong>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <div>
+                    <h2><i class="fa-solid fa-clipboard-check"></i> 50 VID Practice Exams</h2>
+                    <p class="muted-sm" id="tests-subtitle">Tests 1–3 Free • Tests 4–50 require $3 or $5 Lifetime activation</p>
+                </div>
+                <button class="btn btn-amber btn-sm" onclick="openUnlockModal()">
+                    <i class="fa-solid fa-lock-open"></i> Unlock All 50
+                </button>
+            </div>
+            <div class="tests-grid" id="tests-grid"></div>
+        </section>
+
+        <section id="view-signs" class="hidden">
+            <div class="section-header">
+                <div>
+                    <h2><i class="fa-solid fa-diamond-turn-right"></i> Road Signs & Highway Code Notes</h2>
+                    <p class="muted-sm">Select a class below to study official notes and sign diagrams (First 3 signs free)</p>
+                </div>
+            </div>
+
+            <div class="class-tabs" id="class-tabs"></div>
+            <div class="notes-panel" id="class-notes-panel"></div>
+            <div class="signs-grid" id="signs-grid"></div>
+        </section>
+
+        <section id="view-community" class="hidden">
+            <div class="section-header">
+                <div>
+                    <h2><i class="fa-solid fa-users"></i> Learner & Creator Community</h2>
+                    <p class="muted-sm" id="community-user-banner">Log in to post, reply, like, and follow other learners</p>
+                </div>
+                <button class="btn btn-navy btn-sm" id="community-login-trigger" onclick="openLoginModal()">
+                    <i class="fa-solid fa-right-to-bracket"></i> Log In
+                </button>
+            </div>
+
+            <div class="community-shell">
+                <div class="feed-controls">
+                    <div class="filter-pills">
+                        <button type="button" class="filter-btn active" id="feed-all-btn" onclick="setFeedFilter('all')">All Posts</button>
+                        <button type="button" class="filter-btn" id="feed-following-btn" onclick="setFeedFilter('following')">Following</button>
+                    </div>
+                    <span class="muted-sm" id="following-summary">0 Following</span>
+                </div>
+
+                <form class="composer-box" onsubmit="submitCommunityPost(event)">
+                    <textarea id="composer-input" rows="2" placeholder="Ask a VID oral question, share a road rule tip, or post feedback..." required></textarea>
+                    <div class="composer-footer">
+                        <span class="muted-sm" id="composer-identity-hint">Posting requires login</span>
+                        <button type="submit" class="btn btn-amber btn-sm">
+                            <i class="fa-solid fa-paper-plane"></i> Publish Post
+                        </button>
+                    </div>
+                </form>
+
+                <div class="posts-list" id="posts-list"></div>
+            </div>
+        </section>
+
+        <section id="view-quiz" class="hidden">
+            <div class="exam-topbar">
+                <button class="btn btn-outline btn-sm" onclick="confirmExitQuiz()">
+                    <i class="fa-solid fa-xmark"></i> Quit
+                </button>
+                <div class="exam-meta">
+                    <span class="exam-badge" id="exam-test-title">Test #1</span>
+                    <span class="timer-pill" id="exam-timer"><i class="fa-regular fa-clock"></i> 15:00</span>
+                </div>
+                <div class="score-pill">Score: <strong id="exam-live-score">0</strong>/20</div>
+            </div>
+
+            <div class="q-dots-bar" id="q-dots-bar"></div>
+
+            <div class="exam-card">
+                <div class="q-counter" id="q-counter-label">Question 1 of 20</div>
+                <div id="exam-sign-preview" class="exam-sign-preview hidden"></div>
+                <h3 id="exam-question-text" class="exam-question">Loading...</h3>
+                <div id="exam-options" class="exam-options"></div>
+                <div id="exam-explanation" class="exam-explanation hidden"></div>
+
+                <div class="exam-nav-footer">
+                    <button type="button" class="btn btn-outline btn-sm" id="prev-q-btn" onclick="stepQuestion(-1)">
+                        <i class="fa-solid fa-arrow-left"></i> Previous
+                    </button>
+                    <button type="button" class="btn btn-amber" id="next-q-btn" onclick="stepQuestion(1)">
+                        Next <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-results" class="hidden">
+            <div class="results-panel">
+                <div class="trophy-ring" id="res-icon"><i class="fa-solid fa-award"></i></div>
+                <h2 id="res-title">Test Completed!</h2>
+                <p class="muted-sm" id="res-subtitle"></p>
+                <div class="final-dial">
+                    <span id="res-score">0</span><small>/20</small>
+                </div>
+                <div class="verdict-banner" id="res-verdict"></div>
+                <div class="results-btns">
+                    <button class="btn btn-amber" id="res-retry-btn">
+                        <i class="fa-solid fa-rotate-right"></i> Retake Test
+                    </button>
+                    <button class="btn btn-navy" onclick="navigateTo('home')">
+                        <i class="fa-solid fa-list"></i> Back to All 50 Tests
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="modal-overlay hidden" id="login-modal">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal('login-modal')">&times;</button>
+            <span class="modal-pill">LEARNER SIGN IN</span>
+            <h2>Log In to Your Profile</h2>
+            <p class="muted-sm">Enter your name to save exam scores, comment in the community, like posts, and follow other learners.</p>
+            <form onsubmit="handleLearnerLogin(event)">
+                <div class="field-group">
+                    <label for="modal-login-name">Full Name</label>
+                    <input type="text" id="modal-login-name" placeholder="e.g. Tatenda Moyo" required>
+                </div>
+                <button type="submit" class="btn btn-amber full-width">
+                    Continue <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="creator-modal">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal('creator-modal')">&times;</button>
+            <span class="modal-pill navy">CREATOR VERIFICATION</span>
+            <h2>Activate Creator Badge</h2>
+            <p class="muted-sm">Sign in with your creator passcode to display the official <strong>CREATOR</strong> badge on your community posts and replies.</p>
+            <form onsubmit="handleCreatorVerify(event)">
+                <div class="field-group">
+                    <label for="creator-name-field">Creator Name</label>
+                    <input type="text" id="creator-name-field" value="Anotida Chiguvare" required>
+                </div>
+                <div class="field-group">
+                    <label for="creator-pass-field">Creator Passcode</label>
+                    <input type="password" id="creator-pass-field" placeholder="Enter creator passcode" required>
+                </div>
+                <button type="submit" class="btn btn-navy full-width">
+                    <i class="fa-solid fa-star"></i> Enable Creator Badge
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="unlock-modal">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal('unlock-modal')">&times;</button>
+            <span class="modal-pill gold">PREMIUM UPGRADE</span>
+            <h2>Unlock All 50 Tests & Road Signs</h2>
+            <p class="muted-sm">Get instant access to Tests 4–50, all road sign diagrams, and your <strong>PREMIUM</strong> community badge.</p>
+
+            <div class="plans-grid">
+                <div class="plan-box">
+                    <div class="plan-price">$3</div>
+                    <div class="plan-name">30-Day Pass</div>
+                    <div class="plan-note">Full access for 30 days</div>
+                    <a href="https://wa.me/263784476973?text=Hello%20Anotida%2C%20I%20want%20to%20buy%20the%20%243%20(30-Day)%20activation%20code%20for%20ZIM%20VID%20DRIVE%20PRO." target="_blank" class="btn btn-green btn-sm full-width">
+                        <i class="fa-brands fa-whatsapp"></i> Buy $3 Code
+                    </a>
+                </div>
+                <div class="plan-box best">
+                    <span class="ribbon">LIFETIME</span>
+                    <div class="plan-price">$5</div>
+                    <div class="plan-name">Lifetime Pass</div>
+                    <div class="plan-note">One-time payment forever</div>
+                    <a href="https://wa.me/263784476973?text=Hello%20Anotida%2C%20I%20want%20to%20buy%20the%20%245%20(Lifetime)%20activation%20code%20for%20ZIM%20VID%20DRIVE%20PRO." target="_blank" class="btn btn-amber btn-sm full-width">
+                        <i class="fa-brands fa-whatsapp"></i> Buy $5 Code
+                    </a>
+                </div>
+            </div>
+
+            <form onsubmit="redeemActivationCode(event)" class="redeem-form">
+                <label for="code-input">Enter Your Activation Code</label>
+                <div class="inline-row">
+                    <input type="text" id="code-input" placeholder="e.g. ZIM5-LIFE" required>
+                    <button type="submit" class="btn btn-navy">Unlock</button>
+                </div>
+            </form>
+            <p class="modal-foot">Admin: <strong>Anotida Chiguvare</strong> • WhatsApp/Calls: <strong>+263784476973</strong></p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 ZIM VID DRIVE PRO • Created by Anotida Chiguvare (+263784476973)</p>
+    </footer>
+
+    <script>
+        const CREATOR_PASSCODE = "EDIN-CREATOR-2026";
+
+        const ACTIVATION_CODES = {
+            "ZIM3-1001": { label: "$3 Pass (30 Days)", days: 30 },
+            "ZIM3-2026": { label: "$3 Pass (30 Days)", days: 30 },
+            "VID3-PASS": { label: "$3 Pass (30 Days)", days: 30 },
+            "ZIM5-LIFE": { label: "$5 Lifetime Pass", days: 36500 },
+            "ZIM5-9999": { label: "$5 Lifetime Pass", days: 36500 },
+            "ANOTIDA5": { label: "$5 Lifetime Pass", days: 36500 }
+        };
+
+        const ROAD_SIGN_CLASSES = [
+            {
+                id: "class-a",
+                name: "Class A",
+                heading: "Class A — Command & Regulatory Control Signs",
+                notes: [
+                    "Command signs issue strict legal instructions—failing to obey them is an immediate VID exam failure.",
+                    "STOP (R1): Bring all wheels to a complete standstill behind the white stop line before moving.",
+                    "GIVE WAY (R2): Slow down and yield right-of-way to all traffic on the priority road."
+                ],
+                signs: [
+                    {
+                        title: "STOP Sign (R1)",
+                        desc: "Come to a complete halt behind the stop line before proceeding.",
+                        svg: `<svg width="70" height="70" viewBox="0 0 100 100"><polygon points="30,5 70,5 95,30 95,70 70,95 30,95 5,70 5,30" fill="#dc2626" stroke="#ffffff" stroke-width="4"/><text x="50" y="58" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle">STOP</text></svg>`
+                    },
+                    {
+                        title: "GIVE WAY / YIELD (R2)",
+                        desc: "Yield right-of-way to traffic approaching on the intersecting road.",
+                        svg: `<svg width="70" height="70" viewBox="0 0 100 100"><polygon points="10,15 90,15 50,88" fill="#ffffff" stroke="#dc2626" stroke-width="10"/></svg>`
+                    },
+                    {
+                        title: "NO ENTRY (R3)",
+                        desc: "No vehicles are permitted to enter beyond this sign.",
+                        svg: `<svg width="70" height="70" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#dc2626"/><rect x="20" y="42" width="60" height="16" fill="#ffffff"/></svg>`
+                    }
+                ]
+            },
+            {
+                id: "class-b",
+                name: "Class B",
+                heading: "Class B — Warning & Hazard Ahead Signs",
+                notes: [
+                    "Red-bordered triangular signs warn drivers of upcoming road hazards, junctions, or pedestrian zones.",
+                    "Reduce speed early, scan mirrors, and prepare to stop safely when passing any Class B warning sign."
+                ],
+                signs: [
+                    {
+                        title: "ROUNDABOUT AHEAD",
+                        desc: "Slow down and give way to vehicles approaching from your right inside the circle.",
+                        svg: `<svg width="70" height="70" viewBox="0 0 100 100"><polygon points="50,10 92,85 8,85" fill="#ffffff" stroke="#dc2626" stroke-width="8"/><circle cx="50" cy="58" r="14" fill="none" stroke="#0f172a" stroke-width="5" stroke-dasharray="16,6"/></svg>`
+                    },
+                    {
+                        title: "PEDESTRIAN CROSSING",
+                        desc: "Watch for pedestrians crossing the road ahead and be ready to stop.",
+                        svg: `<svg width="70" height="70" viewBox="0 0 100 100"><polygon points="50,10 92,85 8,85" fill="#ffffff" stroke="#dc2626" stroke-width="8"/><circle cx="50" cy="42" r="5" fill="#0f172a"/><line x1="50" y1="48" x2="50" y2="64" stroke="#0f172a" stroke-width="4"/><line x1="50" y1="64" x2="42" y2="76" stroke="#0f172a" stroke-width="4"/><line x1="50" y1="64" x2="58" y2="76" stroke="#0f172a" stroke-width="4"/></svg>`
+                    }
+                ]
+            },
+            {
+                id: "class-c",
+                name: "Class C",
+                heading: "Class C — Speed Limits & Compulsory Direction",
+                notes: [
+                    "Circular speed signs indicate the maximum legal speed under dry, clear conditions.",
+                    "Blue circular signs enforce compulsory lane directions that drivers must follow."
+                ],
+                signs: [
+                    {
+                        title: "SPEED LIMIT 60 km/h",
+                        desc: "Maximum legal speed in Zimbabwe urban areas unless posted otherwise.",
+                        svg: `<svg width="70" height="70" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#ffffff" stroke="#dc2626" stroke-width="10"/><text x="50" y="60" font-size="30" font-weight="bold" fill="#0f172a" text-anchor="middle">60</text></svg>`
+                    },
+                    {
+                        title: "KEEP LEFT ONLY",
+                        desc: "Mandatory instruction to pass or keep to the left side.",
+                        svg: `<svg width="70" height="70" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#2563eb"/><polygon points="28,50 56,32 56,44 74,44 74,56 56,56 56,68" fill="#ffffff"/></svg>`
+                    }
+                ]
+            },
+            {
+                id: "class-d",
+                name: "Class D",
+                heading: "Class D — Information, Lane & Route Guidance",
+                notes: [
+                    "Rectangular blue or green signs provide route direction, one-way flow, and highway lane guidance.",
+                    "Choose your lane early before intersections so you never swerve across solid lines."
+                ],
+                signs: [
+                    {
+                        title: "ONE-WAY / ROUTE FLOW",
+                        desc: "Indicates permitted single-direction travel along the roadway.",
+                        svg: `<svg width="70" height="70" viewBox="0 0 100 100"><rect x="14" y="24" width="72" height="52" rx="8" fill="#1d4ed8" stroke="#ffffff" stroke-width="4"/><polygon points="26,50 62,50 62,40 78,50 62,60 62,50" fill="#ffffff"/></svg>`
+                    }
+                ]
+            },
+            {
+                id: "class-e",
+                name: "Class E",
+                heading: "Class E — Traffic Signals, Officer Signals & Markings",
+                notes: [
+                    "Traffic police hand signals override both robot lights and road signs at all times.",
+                    "A continuous white center line prohibits overtaking or crossing onto the opposite lane."
+                ],
+                signs: [
+                    {
+                        title: "ROBOT / TRAFFIC SIGNAL",
+                        desc: "Red = Stop; Amber = Prepare to stop; Green = Proceed if junction is clear.",
+                        svg: `<svg width="70" height="70" viewBox="0 0 100 100"><rect x="34" y="10" width="32" height="80" rx="8" fill="#0f172a"/><circle cx="50" cy="27" r="8" fill="#ef4444"/><circle cx="50" cy="50" r="8" fill="#f59e0b"/><circle cx="50" cy="73" r="8" fill="#22c55e"/></svg>`
+                    }
+                ]
+            }
+        ];
+
+        const QUESTION_BANK = [
+            {
+                q: "At an uncontrolled intersection in Zimbabwe, which vehicle has the right of way?",
+                options: ["Traffic approaching from your right", "Traffic approaching from your left", "The vehicle moving fastest", "The heaviest vehicle"],
+                answer: 0,
+                tip: "Always yield to traffic approaching from your right at uncontrolled intersections."
+            },
+            {
+                q: "What is the general urban speed limit in Zimbabwe unless otherwise indicated by signs?",
+                options: ["50 km/h", "60 km/h", "80 km/h", "100 km/h"],
+                answer: 1,
+                tip: "The standard urban speed limit in Zimbabwe is 60 km/h."
+            },
+            {
+                q: "When a traffic officer raises one arm with the palm facing toward you, what must you do?",
+                options: ["Proceed with caution", "Stop before the intersection", "Turn left only", "Sound your horn"],
+                answer: 1,
+                tip: "A raised hand with palm facing oncoming traffic is a mandatory STOP signal."
+            },
+            {
+                q: "When entering a roundabout in Zimbabwe, to whom must you give way?",
+                options: ["Traffic entering from your left", "Traffic already circulating from your right", "Only heavy lorries", "No one"],
+                answer: 1,
+                tip: "Yield to vehicles already inside the roundabout coming from your right."
+            },
+            {
+                q: "What does a continuous solid white line along the center of the road prohibit?",
+                options: ["Driving under 40 km/h", "Overtaking or crossing the line", "Using headlights", "Driving in the left lane"],
+                answer: 1,
+                tip: "Never cross or overtake across a continuous solid white center line."
+            },
+            {
+                q: "At what distance before meeting an oncoming vehicle at night should you dip bright headlights?",
+                options: ["At least 150 meters", "20 meters", "500 meters", "Only inside towns"],
+                answer: 0,
+                tip: "Dip headlights around 150 meters ahead so oncoming drivers are not dazzled."
+            },
+            {
+                q: "What is the minimum legal age to apply for a Class 4 or Class 3 learner's license in Zimbabwe?",
+                options: ["16 years", "17 years", "18 years", "21 years"],
+                answer: 0,
+                tip: "In Zimbabwe, applicants aged 16 and above may take the Class 3 or Class 4 provisional test."
+            },
+            {
+                q: "What does a flashing amber traffic light indicate?",
+                options: ["Stop and switch off engine", "Proceed with caution and observe right-of-way rules", "Accelerate before red", "Road closed"],
+                answer: 1,
+                tip: "Flashing amber means proceed carefully while yielding according to priority rules."
+            },
+            {
+                q: "How close to a fire hydrant is parking strictly prohibited?",
+                options: ["Within 1.5 meters", "Within 5 meters", "Within 10 meters", "Within 12 meters"],
+                answer: 0,
+                tip: "Do not park within 1.5 meters on either side of a fire hydrant."
+            },
+            {
+                q: "How far on the approach side of a pedestrian crossing is parking prohibited?",
+                options: ["Within 3 meters", "Within 9 meters", "Within 1 meter", "Within 25 meters"],
+                answer: 1,
+                tip: "Parking within 9 meters of a pedestrian crossing blocks visibility and is illegal."
+            },
+            {
+                q: "On a dual carriageway in Zimbabwe, which lane must you normally keep to?",
+                options: ["Right-hand lane", "Left-hand lane", "Center line", "Emergency shoulder"],
+                answer: 1,
+                tip: "Zimbabwe drives on the left—keep left unless overtaking or preparing to turn right."
+            },
+            {
+                q: "What is the maximum permitted length of a tow rope or chain between two vehicles?",
+                options: ["3.5 meters", "7 meters", "10 meters", "1.2 meters"],
+                answer: 0,
+                tip: "A tow rope or chain must not exceed 3.5 meters and must display a warning flag."
+            },
+            {
+                q: "What is the safe minimum following distance rule on dry roads?",
+                options: ["1-second rule", "2-second rule", "Half a meter", "10-second rule"],
+                answer: 1,
+                tip: "Use the 2-second rule in dry weather and double it in wet conditions."
+            },
+            {
+                q: "Where must red reflective warning triangles be placed if your vehicle breaks down outside a town?",
+                options: ["At least 45 meters from the vehicle", "2 meters behind the bumper", "On the vehicle roof", "Inside the rear window"],
+                answer: 0,
+                tip: "Place warning triangles at least 45 meters away to warn approaching traffic early."
+            },
+            {
+                q: "When may you overtake another vehicle on its left side?",
+                options: ["Whenever traffic is slow", "When the driver ahead has signaled and positioned to turn right, and it is safe", "On blind hills", "Inside roundabouts"],
+                answer: 1,
+                tip: "Passing on the left is only permitted when the vehicle ahead is turning right and space is safe."
+            },
+            {
+                q: "How does wet weather affect your vehicle's braking distance?",
+                options: ["No effect", "At least doubles stopping distance", "Reduces stopping distance", "Only affects trucks"],
+                answer: 1,
+                tip: "Wet asphalt reduces tire traction and at least doubles stopping distance."
+            },
+            {
+                q: "Which order of actions should you follow before turning or changing lanes?",
+                options: ["Signal – Brake – Mirror", "Mirror – Signal – Maneuver", "Horn – Turn – Mirror", "Accelerate – Signal – Brake"],
+                answer: 1,
+                tip: "Always check mirrors and blind spots first, signal clearly, then maneuver safely."
+            },
+            {
+                q: "If a traffic officer's hand signal conflicts with a green traffic light, what must you obey?",
+                options: ["The green light", "The traffic officer's signal", "Neither", "Sound your horn and go"],
+                answer: 1,
+                tip: "Traffic officer directions legally override traffic lights and road signs."
+            },
+            {
+                q: "What does a yellow painted curb line along the edge of the road mean?",
+                options: ["Free parking zone", "No parking or waiting", "Bus lane only", "Loading bay"],
+                answer: 1,
+                tip: "Yellow edge lines prohibit parking and waiting."
+            },
+            {
+                q: "What score out of 20 is required to pass the Zimbabwe VID oral/provisional test?",
+                options: ["12 / 20", "14 / 20", "16 / 20", "10 / 20"],
+                answer: 2,
+                tip: "You must score at least 16 out of 20 (80%) to pass the VID provisional test."
+            }
+        ];
+
+        const SEED_POSTS = [
+            {
+                id: "p-101",
+                author: "Anotida Chiguvare",
+                isCreator: true,
+                isPremium: true,
+                text: "Welcome to ZIM VID DRIVE PRO! Study all Road Signs by class (Class A–E) and practice the 50 tests. Need an activation code or want to earn $ by submitting clear past papers? Tap the top-right menu!",
+                time: "Pinned",
+                likes: [],
+                replies: []
+            },
+            {
+                id: "p-102",
+                author: "Rumbidzai Moyo",
+                isCreator: false,
+                isPremium: true,
+                text: "Passed my VID provisional with 19/20 today! Practicing the right-of-way and hand signal questions here helped a lot.",
+                time: "Today",
+                likes: [],
+                replies: []
+            }
+        ];
+
+        const memFallback = {};
+        function loadData(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return memFallback[key] !== undefined ? memFallback[key] : fallback;
+            }
+        }
+        function saveData(key, val) {
+            try {
+                localStorage.setItem(key, JSON.stringify(val));
+            } catch (e) {
+                memFallback[key] = val;
+            }
+        }
+
+        let appState = {
+            userName: loadData("vid_pro_user", ""),
+            isCreator: loadData("vid_pro_creator", false),
+            premium: loadData("vid_pro_premium", null),
+            scores: loadData("vid_pro_scores", {}),
+            following: loadData("vid_pro_following", []),
+            posts: loadData("vid_pro_posts", SEED_POSTS)
+        };
+
+        let selectedClassId = ROAD_SIGN_CLASSES[0].id;
+        let feedFilter = "all";
+
+        let exam = {
+            testNum: 1,
+            questions: [],
+            answers: [],
+            current: 0,
+            secondsLeft: 15 * 60,
+            timerId: null
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            refreshAccountUI();
+            renderStats();
+            renderTests();
+            renderClassTabs();
+            renderClassContent();
+            renderPosts();
+        });
+
+        function isUserLoggedIn() {
+            return Boolean(appState.userName && appState.userName.trim().length > 0);
+        }
+
+        function hasPremium() {
+            if (appState.isCreator) return true;
+            if (!appState.premium || !appState.premium.expiresAt) return false;
+            return Date.now() < appState.premium.expiresAt;
+        }
+
+        function badgesMarkup(isCreator, isPremium) {
+            let out = "";
+            if (isCreator) {
+                out += `<span class="user-badge creator"><i class="fa-solid fa-star"></i> Creator</span>`;
+            }
+            if (isPremium) {
+                out += `<span class="user-badge premium"><i class="fa-solid fa-crown"></i> Premium</span>`;
+            }
+            return out;
+        }
+
+        function refreshAccountUI() {
+            const logged = isUserLoggedIn();
+            const pro = hasPremium();
+
+            document.getElementById("drawer-user-name").innerText = logged ? appState.userName : "Guest Learner";
+            document.getElementById("drawer-name-input").value = appState.userName || "";
+            document.getElementById("drawer-badges").innerHTML = badgesMarkup(appState.isCreator, pro);
+            document.getElementById("drawer-following-count").innerText = `${appState.following.length} Following`;
+            document.getElementById("following-summary").innerText = `${appState.following.length} Following`;
+
+            const planText = document.getElementById("drawer-plan-text");
+            const headerChip = document.getElementById("header-plan-chip");
+            const testsSub = document.getElementById("tests-subtitle");
+
+            if (pro) {
+                const label = appState.isCreator ? "Creator Full Access" : appState.premium.label;
+                planText.innerText = label;
+                planText.className = "plan-pill pro";
+                headerChip.innerHTML = `<i class="fa-solid fa-crown"></i> PRO`;
+                headerChip.classList.add("active-pro");
+                testsSub.innerText = "All 50 Tests Unlocked • Full Road Signs Access";
+            } else {
+                planText.innerText = "Free Tier (Tests 1–3)";
+                planText.className = "plan-pill free";
+                headerChip.innerHTML = `<i class="fa-solid fa-lock"></i> Free Plan`;
+                headerChip.classList.remove("active-pro");
+                testsSub.innerText = "Tests 1–3 Free • Tests 4–50 require $3 or $5 Lifetime activation";
+            }
+
+            const commBanner = document.getElementById("community-user-banner");
+            const commLoginBtn = document.getElementById("community-login-trigger");
+            const composerHint = document.getElementById("composer-identity-hint");
+
+            if (logged) {
+                commBanner.innerHTML = `Logged in as <strong>${esc(appState.userName)}</strong> ${badgesMarkup(appState.isCreator, pro)}`;
+                commLoginBtn.classList.add("hidden");
+                composerHint.innerHTML = `Posting as <strong>${esc(appState.userName)}</strong>`;
+            } else {
+                commBanner.innerText = "Log in to post, reply, like, and follow other learners";
+                commLoginBtn.classList.remove("hidden");
+                composerHint.innerText = "You will be prompted to log in before posting";
+            }
+        }
+
+        function renderStats() {
+            const keys = Object.keys(appState.scores);
+            const completed = keys.length;
+            let passed = 0;
+            let sum = 0;
+
+            keys.forEach(k => {
+                const s = appState.scores[k];
+                sum += s;
+                if (s >= 16) passed++;
+            });
+
+            const avgPct = completed > 0 ? Math.round((sum / (completed * 20)) * 100) : 0;
+
+            document.getElementById("stat-completed").innerText = `${completed} / 50`;
+            document.getElementById("stat-passed").innerText = passed;
+            document.getElementById("stat-avg").innerText = `${avgPct}%`;
+            document.getElementById("stat-tier").innerText = hasPremium() ? "PRO" : "Free";
+        }
+
+        function navigateTo(view) {
+            stopExamTimer();
+            ["view-home", "view-signs", "view-community", "view-quiz", "view-results"].forEach(id => {
+                document.getElementById(id).classList.add("hidden");
+            });
+            ["tab-home", "tab-signs", "tab-community"].forEach(id => {
+                document.getElementById(id).classList.remove("active");
+            });
+
+            if (view === "signs") {
+                document.getElementById("view-signs").classList.remove("hidden");
+                document.getElementById("tab-signs").classList.add("active");
+                renderClassTabs();
+                renderClassContent();
+            } else if (view === "community") {
+                document.getElementById("view-community").classList.remove("hidden");
+                document.getElementById("tab-community").classList.add("active");
+                renderPosts();
+            } else {
+                document.getElementById("view-home").classList.remove("hidden");
+                document.getElementById("tab-home").classList.add("active");
+                renderStats();
+                renderTests();
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function toggleDrawer() {
+            document.getElementById("side-drawer").classList.toggle("open");
+            document.getElementById("drawer-backdrop").classList.toggle("hidden");
+        }
+
+        function openLoginModal() {
+            document.getElementById("modal-login-name").value = appState.userName || "";
+            document.getElementById("login-modal").classList.remove("hidden");
+        }
+
+        function openCreatorModal() {
+            toggleDrawer();
+            document.getElementById("creator-modal").classList.remove("hidden");
+        }
+
+        function openUnlockModal() {
+            document.getElementById("unlock-modal").classList.remove("hidden");
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add("hidden");
+        }
+
+        function saveProfileName() {
+            const val = document.getElementById("drawer-name-input").value.trim();
+            if (!val) return;
+            appState.userName = val;
+            saveData("vid_pro_user", val);
+            refreshAccountUI();
+            renderPosts();
+            alert(`Signed in as ${val}`);
+        }
+
+        function handleLearnerLogin(e) {
+            e.preventDefault();
+            const val = document.getElementById("modal-login-name").value.trim();
+            if (!val) return;
+            appState.userName = val;
+            saveData("vid_pro_user", val);
+            closeModal("login-modal");
+            refreshAccountUI();
+            renderPosts();
+        }
+
+        function handleCreatorVerify(e) {
+            e.preventDefault();
+            const name = document.getElementById("creator-name-field").value.trim() || "Anotida Chiguvare";
+            const pass = document.getElementById("creator-pass-field").value.trim();
+
+            if (pass !== CREATOR_PASSCODE) {
+                alert("Invalid creator passcode.");
+                return;
+            }
+
+            appState.userName = name;
+            appState.isCreator = true;
+            saveData("vid_pro_user", name);
+            saveData("vid_pro_creator", true);
+
+            document.getElementById("creator-pass-field").value = "";
+            closeModal("creator-modal");
+            refreshAccountUI();
+            renderStats();
+            renderTests();
+            renderClassContent();
+            renderPosts();
+            alert("Creator badge verified and enabled!");
+        }
+
+        function redeemActivationCode(e) {
+            e.preventDefault();
+            const code = document.getElementById("code-input").value.trim().toUpperCase();
+            const match = ACTIVATION_CODES[code];
+
+            if (!match) {
+                alert("Invalid activation code. Contact Anotida Chiguvare (+263784476973) on WhatsApp to purchase a $3 or $5 Lifetime code.");
+                return;
+            }
+
+            appState.premium = {
+                label: match.label,
+                expiresAt: Date.now() + match.days * 24 * 60 * 60 * 1000,
+                code: code
+            };
+            saveData("vid_pro_premium", appState.premium);
+
+            document.getElementById("code-input").value = "";
+            closeModal("unlock-modal");
+            refreshAccountUI();
+            renderStats();
+            renderTests();
+            renderClassContent();
+            renderPosts();
+            alert(`Activated: ${match.label}! All 50 tests, road signs, and your Premium badge are now unlocked.`);
+        }
+
+        function renderClassTabs() {
+            const bar = document.getElementById("class-tabs");
+            bar.innerHTML = "";
+
+            ROAD_SIGN_CLASSES.forEach(cls => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "class-tab" + (cls.id === selectedClassId ? " active" : "");
+                btn.innerText = cls.name;
+                btn.onclick = () => {
+                    selectedClassId = cls.id;
+                    renderClassTabs();
+                    renderClassContent();
+                };
+                bar.appendChild(btn);
+            });
+        }
+
+        function renderClassContent() {
+            const cls = ROAD_SIGN_CLASSES.find(c => c.id === selectedClassId) || ROAD_SIGN_CLASSES[0];
+            const notesPanel = document.getElementById("class-notes-panel");
+            const grid = document.getElementById("signs-grid");
+            const unlocked = hasPremium();
+
+            notesPanel.innerHTML = `
+                <h3><i class="fa-solid fa-book"></i> ${esc(cls.heading)} — Study Notes</h3>
+                <ul class="notes-bullets">
+                    ${cls.notes.map(note => `<li>${esc(note)}</li>`).join("")}
+                </ul>
+            `;
+
+            grid.innerHTML = "";
+            let runningIndex = 0;
+
+            ROAD_SIGN_CLASSES.forEach(group => {
+                group.signs.forEach(sign => {
+                    if (group.id !== cls.id) {
+                        runningIndex++;
+                        return;
+                    }
+                    const isLocked = runningIndex >= 3 && !unlocked;
+                    const tile = document.createElement("div");
+                    tile.className = "sign-tile" + (isLocked ? " locked" : "");
+
+                    if (isLocked) {
+                        tile.onclick = openUnlockModal;
+                        tile.innerHTML = `
+                            <div class="sign-art">${sign.svg}</div>
+                            <h4>${esc(sign.title)}</h4>
+                            <p>Premium Sign Diagram</p>
+                            <div class="sign-lock-cover">
+                                <i class="fa-solid fa-lock"></i>
+                                <strong>Locked Sign</strong>
+                                <span style="font-size:0.74rem;">Tap to unlock ($3 / $5)</span>
+                            </div>
+                        `;
+                    } else {
+                        tile.innerHTML = `
+                            <div class="sign-art">${sign.svg}</div>
+                            <h4>${esc(sign.title)}</h4>
+                            <p>${esc(sign.desc)}</p>
+                        `;
+                    }
+                    grid.appendChild(tile);
+                    runningIndex++;
+                });
+            });
+        }
+
+        function renderTests() {
+            const grid = document.getElementById("tests-grid");
+            const unlocked = hasPremium();
+            grid.innerHTML = "";
+
+            for (let i = 1; i <= 50; i++) {
+                const isFree = i <= 3;
+                const allowed = isFree || unlocked;
+                const best = appState.scores[i];
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "test-card" + (!allowed ? " locked" : "");
+                btn.onclick = () => {
+                    if (allowed) {
+                        startTest(i);
+                    } else {
+                        openUnlockModal();
+                    }
+                };
+
+                let tagHtml = `<span class="tag free">FREE</span>`;
+                if (!isFree && unlocked) tagHtml = `<span class="tag open">PRO</span>`;
+                if (!allowed) tagHtml = `<span class="tag pro"><i class="fa-solid fa-lock"></i></span>`;
+
+                const sub = best !== undefined ? `Best: ${best}/20` : "20 Questions • 15m";
+
+                btn.innerHTML = `
+                    <div class="test-card-top">
+                        <span class="test-title">Test #${i}</span>
+                        ${tagHtml}
+                    </div>
+                    <div class="test-sub">${sub}</div>
+                `;
+                grid.appendChild(btn);
+            }
+        }
+
+        function setFeedFilter(mode) {
+            feedFilter = mode;
+            document.getElementById("feed-all-btn").classList.toggle("active", mode === "all");
+            document.getElementById("feed-following-btn").classList.toggle("active", mode === "following");
+            renderPosts();
+        }
+
+        function submitCommunityPost(e) {
+            e.preventDefault();
+            if (!isUserLoggedIn()) {
+                openLoginModal();
+                return;
+            }
+
+            const input = document.getElementById("composer-input");
+            const text = input.value.trim();
+            if (!text) return;
+
+            appState.posts.unshift({
+                id: "p-" + Date.now(),
+                author: appState.userName,
+                isCreator: Boolean(appState.isCreator),
+                isPremium: Boolean(hasPremium()),
+                text: text,
+                time: "Just now",
+                likes: [],
+                replies: []
+            });
+
+            saveData("vid_pro_posts", appState.posts);
+            input.value = "";
+            renderPosts();
+        }
+
+        function togglePostLike(postId) {
+            if (!isUserLoggedIn()) {
+                openLoginModal();
+                return;
+            }
+            const post = appState.posts.find(p => p.id === postId);
+            if (!post) return;
+
+            const idx = post.likes.indexOf(appState.userName);
+            if (idx === -1) post.likes.push(appState.userName);
+            else post.likes.splice(idx, 1);
+
+            saveData("vid_pro_posts", appState.posts);
+            renderPosts();
+        }
+
+        function toggleFollow(authorName) {
+            if (!isUserLoggedIn()) {
+                openLoginModal();
+                return;
+            }
+            if (authorName === appState.userName) return;
+
+            const idx = appState.following.indexOf(authorName);
+            if (idx === -1) appState.following.push(authorName);
+            else appState.following.splice(idx, 1);
+
+            saveData("vid_pro_following", appState.following);
+            refreshAccountUI();
+            renderPosts();
+        }
+
+        function submitReply(e, postId) {
+            e.preventDefault();
+            if (!isUserLoggedIn()) {
+                openLoginModal();
+                return;
+            }
+            const input = e.target.querySelector("input");
+            const txt = input.value.trim();
+            if (!txt) return;
+
+            const post = appState.posts.find(p => p.id === postId);
+            if (!post) return;
+
+            if (!post.replies) post.replies = [];
+            post.replies.push({
+                author: appState.userName,
+                isCreator: Boolean(appState.isCreator),
+                isPremium: Boolean(hasPremium()),
+                text: txt
+            });
+
+            saveData("vid_pro_posts", appState.posts);
+            renderPosts();
+        }
+
+        function renderPosts() {
+            const list = document.getElementById("posts-list");
+            list.innerHTML = "";
+
+            const filtered = appState.posts.filter(p => {
+                if (feedFilter === "following") return appState.following.includes(p.author);
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                list.innerHTML = `<p class="muted-sm">No community posts in this filter yet.</p>`;
+                return;
+            }
+
+            filtered.forEach(post => {
+                const liked = isUserLoggedIn() && post.likes.includes(appState.userName);
+                const isFollowing = appState.following.includes(post.author);
+                const canFollow = post.author !== appState.userName;
+                const replies = post.replies || [];
+
+                const card = document.createElement("div");
+                card.className = "post-card";
+                card.innerHTML = `
+                    <div class="post-top">
+                        <div class="author-line">
+                            <span class="author-name">${esc(post.author)}</span>
+                            ${badgesMarkup(post.isCreator, post.isPremium)}
+                            <span class="muted-sm">• ${esc(post.time)}</span>
+                        </div>
+                        ${canFollow ? `
+                            <button type="button" class="micro-btn ${isFollowing ? "following" : ""}" onclick="toggleFollow('${escAttr(post.author)}')">
+                                <i class="fa-solid ${isFollowing ? "fa-user-check" : "fa-user-plus"}"></i>
+                                ${isFollowing ? "Following" : "Follow"}
+                            </button>
+                        ` : ""}
+                    </div>
+                    <p class="post-body">${esc(post.text)}</p>
+                    <div class="post-bar">
+                        <button type="button" class="micro-btn ${liked ? "liked" : ""}" onclick="togglePostLike('${escAttr(post.id)}')">
+                            <i class="fa-${liked ? "solid" : "regular"} fa-heart"></i> Like (${post.likes.length})
+                        </button>
+                    </div>
+                    <div class="replies-box">
+                        ${replies.map(r => `
+                            <div class="reply-item">
+                                <strong>${esc(r.author)}</strong> ${badgesMarkup(r.isCreator, r.isPremium)}: ${esc(r.text)}
+                            </div>
+                        `).join("")}
+                        <form class="reply-form" onsubmit="submitReply(event, '${escAttr(post.id)}')">
+                            <input type="text" placeholder="Write a comment reply..." required>
+                            <button type="submit" class="btn btn-navy btn-sm">Reply</button>
+                        </form>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function buildTestQuestions(testNum) {
+            const allSigns = ROAD_SIGN_CLASSES.flatMap(c => c.signs);
+            const signQs = allSigns.map(s => {
+                const distractors = allSigns.filter(x => x.title !== s.title)
+                    .map(x => x.desc)
+                    .sort(() => Math.random() - 0.5)
+                    .slice(0, 3);
+                const opts = [s.desc, ...distractors].sort(() => Math.random() - 0.5);
+                return {
+                    q: `What is the official rule for this road sign (${s.title})?`,
+                    svg: s.svg,
+                    options: opts,
+                    answer: opts.indexOf(s.desc),
+                    tip: `${s.title}: ${s.desc}`
+                };
+            });
+
+            const combined = [...QUESTION_BANK, ...signQs];
+            const rotated = combined.map((_, idx) => combined[(idx + testNum * 3) % combined.length]);
+            return rotated.sort(() => Math.random() - 0.5).slice(0, 20);
+        }
+
+        function startTest(testNum) {
+            stopExamTimer();
+            exam = {
+                testNum: testNum,
+                questions: buildTestQuestions(testNum),
+                answers: new Array(20).fill(null),
+                current: 0,
+                secondsLeft: 15 * 60,
+                timerId: null
+            };
+
+            ["view-home", "view-signs", "view-community", "view-results"].forEach(id => {
+                document.getElementById(id).classList.add("hidden");
+            });
+            document.getElementById("view-quiz").classList.remove("hidden");
+
+            exam.timerId = setInterval(() => {
+                exam.secondsLeft--;
+                updateTimerDisplay();
+                if (exam.secondsLeft <= 0) {
+                    finishExam();
+                }
+            }, 1000);
+
+            updateTimerDisplay();
+            renderExamQuestion();
+        }
+
+        function stopExamTimer() {
+            if (exam.timerId) {
+                clearInterval(exam.timerId);
+                exam.timerId = null;
+            }
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(Math.max(0, exam.secondsLeft) / 60);
+            const secs = Math.max(0, exam.secondsLeft) % 60;
+            document.getElementById("exam-timer").innerHTML = `<i class="fa-regular fa-clock"></i> ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        }
+
+        function computeLiveScore() {
+            let score = 0;
+            exam.answers.forEach((ans, idx) => {
+                if (ans !== null && ans === exam.questions[idx].answer) score++;
+            });
+            return score;
+        }
+
+        function renderExamQuestion() {
+            const idx = exam.current;
+            const qObj = exam.questions[idx];
+            const chosen = exam.answers[idx];
+
+            document.getElementById("exam-test-title").innerText = `Test #${exam.testNum}`;
+            document.getElementById("exam-live-score").innerText = computeLiveScore();
+            document.getElementById("q-counter-label").innerText = `Question ${idx + 1} of 20`;
+
+            const dotsBar = document.getElementById("q-dots-bar");
+            dotsBar.innerHTML = "";
+            for (let i = 0; i < 20; i++) {
+                const dot = document.createElement("button");
+                dot.type = "button";
+                dot.className = "q-dot" + (i === idx ? " current" : "");
+                if (exam.answers[i] !== null) {
+                    dot.classList.add(exam.answers[i] === exam.questions[i].answer ? "right" : "wrong");
+                }
+                dot.innerText = i + 1;
+                dot.onclick = () => {
+                    exam.current = i;
+                    renderExamQuestion();
+                };
+                dotsBar.appendChild(dot);
+            }
+
+            const signBox = document.getElementById("exam-sign-preview");
+            if (qObj.svg) {
+                signBox.innerHTML = qObj.svg;
+                signBox.classList.remove("hidden");
+            } else {
+                signBox.innerHTML = "";
+                signBox.classList.add("hidden");
+            }
+
+            document.getElementById("exam-question-text").innerText = qObj.q;
+
+            const optsBox = document.getElementById("exam-options");
+            optsBox.innerHTML = "";
+
+            qObj.options.forEach((opt, optIdx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "opt-btn";
+                btn.innerText = `${String.fromCharCode(65 + optIdx)}. ${opt}`;
+
+                if (chosen !== null) {
+                    btn.disabled = true;
+                    if (optIdx === qObj.answer) btn.classList.add("correct");
+                    else if (optIdx === chosen) btn.classList.add("wrong");
+                } else {
+                    btn.onclick = () => {
+                        exam.answers[idx] = optIdx;
+                        renderExamQuestion();
+                    };
+                }
+                optsBox.appendChild(btn);
+            });
+
+            const expBox = document.getElementById("exam-explanation");
+            if (chosen !== null) {
+                expBox.innerHTML = `<strong>Highway Code Explanation:</strong> ${esc(qObj.tip)}`;
+                expBox.classList.remove("hidden");
+            } else {
+                expBox.classList.add("hidden");
+            }
+
+            document.getElementById("prev-q-btn").disabled = idx === 0;
+            const nextBtn = document.getElementById("next-q-btn");
+            nextBtn.innerHTML = idx === 19
+                ? `Submit Exam <i class="fa-solid fa-flag-checkered"></i>`
+                : `Next <i class="fa-solid fa-arrow-right"></i>`;
+        }
+
+        function stepQuestion(delta) {
+            if (delta === 1 && exam.current === 19) {
+                finishExam();
+                return;
+            }
+            const nextIdx = exam.current + delta;
+            if (nextIdx >= 0 && nextIdx < 20) {
+                exam.current = nextIdx;
+                renderExamQuestion();
+            }
+        }
+
+        function confirmExitQuiz() {
+            if (confirm("Exit this test? Your current attempt will not be saved.")) {
+                navigateTo("home");
+            }
+        }
+
+        function finishExam() {
+            stopExamTimer();
+            const finalScore = computeLiveScore();
+            const prevBest = appState.scores[exam.testNum] || 0;
+            if (finalScore > prevBest) {
+                appState.scores[exam.testNum] = finalScore;
+                saveData("vid_pro_scores", appState.scores);
+            }
+
+            document.getElementById("view-quiz").classList.add("hidden");
+            document.getElementById("view-results").classList.remove("hidden");
+
+            document.getElementById("res-score").innerText = finalScore;
+            document.getElementById("res-subtitle").innerText = `${appState.userName || "Learner"} • Test #${exam.testNum}`;
+
+            const verdict = document.getElementById("res-verdict");
+            if (finalScore >= 16) {
+                verdict.innerText = "PASS! You met the VID 16/20 passing standard.";
+                verdict.style.color = "#16a34a";
+            } else {
+                verdict.innerText = "FAILED — Review the Road Signs & Highway Code notes and aim for 16+/20.";
+                verdict.style.color = "#dc2626";
+            }
+
+            document.getElementById("res-retry-btn").onclick = () => startTest(exam.testNum);
+        }
+
+        function esc(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+            }[m]));
+        }
+
+        function escAttr(str) {
+            return String(str).replace(/'/g, "\\'");
+        }
+    </script>
+</body>
+</html>
+
