@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZIM VID DRIVE PREP — Highway Code & Oral Exam Mastery</title>
+<style>
+:root{--navy:#0f172a;--navy2:#1e293b;--amber:#f59e0b;--green:#16a34a;--red:#dc2626;--bg:#f1f5f9;--border:#e2e8f0;--muted:#64748b}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--navy);line-height:1.45}
+.hidden{display:none!important}
+.topbar{background:var(--navy);color:#fff;padding:.85rem 1rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:3px solid var(--amber);box-shadow:0 2px 10px rgba(2,6,23,.2)}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.lights{display:flex;flex-direction:column;gap:3px;background:#020617;padding:4px;border-radius:6px;border:1px solid #334155}
+.light{width:8px;height:8px;border-radius:50%}.light.r{background:#ef4444}.light.a{background:#f59e0b}.light.g{background:#22c55e}
+.brand-title{font-weight:800;font-size:1rem;letter-spacing:.3px}.brand-sub{font-size:.7rem;color:#cbd5e1}
+.menu-btn{background:var(--navy2);color:#fff;border:1px solid #334155;width:40px;height:40px;border-radius:8px;font-size:1.2rem;cursor:pointer}
+.btn{padding:9px 14px;border:none;border-radius:8px;font-weight:700;font-size:.86rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn-sm{padding:6px 10px;font-size:.78rem}
+.btn-amber{background:var(--amber);color:var(--navy)}.btn-light{background:#fff;color:var(--navy)}.btn-dark{background:var(--navy);color:#fff}.btn-green{background:var(--green);color:#fff}
+.btn-outline{background:#fff;border:1px solid var(--border);color:var(--navy)}.full{width:100%}
+.backdrop{position:fixed;inset:0;background:rgba(2,6,23,.65);z-index:200}
+.drawer{position:fixed;top:0;right:-320px;width:305px;max-width:88vw;height:100vh;background:#fff;z-index:250;padding:1rem;overflow-y:auto;transition:right .25s;display:flex;flex-direction:column;gap:.85rem}
+.drawer.open{right:0}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:.55rem}
+.close-btn{background:none;border:none;font-size:1.5rem;cursor:pointer}
+.card-box{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:.75rem}
+.earn-box{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:.75rem}
+.admin-box{background:#fffbeb;border:2px solid var(--amber);border-radius:10px;padding:.8rem}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:12px;background:#e2e8f0;margin-top:3px}
+.badge.pro{background:#fef3c7;color:#92400e}
+input,select,textarea{width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;font-size:.86rem;font-family:inherit}
+.row{display:flex;gap:6px}
+.container{max-width:1000px;margin:1rem auto;padding:0 1rem}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:14px;padding:1.35rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.3rem;box-shadow:0 4px 16px rgba(15,23,42,.15)}
+.hero-txt{flex:1;min-width:230px}
+.hero-tag{display:inline-block;background:rgba(245,158,11,.2);color:var(--amber);font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:20px;margin-bottom:.45rem}
+.hero h1{font-size:1.42rem;line-height:1.25;margin-bottom:.4rem}
+.hero p{color:#cbd5e1;font-size:.86rem;margin-bottom:.9rem}
+.stats-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:.9rem}
+.stat-pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:4px 10px;border-radius:8px;font-size:.75rem;color:#f8fafc;font-weight:600}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.sec{margin-bottom:1.6rem}
+.sec-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:.75rem}
+.sec-head h2{font-size:1.12rem}.sub{font-size:.79rem;color:var(--muted);font-weight:600}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:.75rem}
+.tab{background:#fff;border:1px solid var(--border);padding:7px 13px;border-radius:20px;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.tab.active{background:var(--navy);color:var(--amber);border-color:var(--navy)}
+.notes-card{background:#fff;border:1px solid var(--border);border-left:4px solid var(--navy);border-radius:10px;padding:.9rem;margin-bottom:.9rem}
+.notes-card h3{font-size:.96rem;margin-bottom:.35rem}
+.notes-card ul{margin-left:1.1rem;font-size:.84rem;color:#334155}
+.notes-card li{margin-bottom:.25rem}
+.signs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem}
+.sign-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:.9rem;text-align:center;position:relative;box-shadow:0 1px 4px rgba(15,23,42,.04)}
+.sign-card.locked{cursor:pointer}
+.sign-card h4{margin:.4rem 0 .2rem;font-size:.9rem}.sign-card p{font-size:.78rem;color:var(--muted)}
+.lock-cover{position:absolute;inset:0;background:rgba(15,23,42,.88);color:#fff;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:.7rem}
+.vid-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.85rem}
+.vid-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:.8rem}
+.vid-card iframe{width:100%;height:170px;border:none;border-radius:8px;margin-top:.4rem}
+.tests-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:.7rem}
+.test-tile{background:#fff;border:1px solid var(--border);border-radius:10px;padding:.75rem;text-align:left;cursor:pointer;transition:border-color .15s}
+.test-tile:hover{border-color:var(--amber)}
+.tile-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.28rem;font-weight:800;font-size:.9rem}
+.tag{font-size:.64rem;font-weight:800;padding:2px 6px;border-radius:5px;background:#dcfce7;color:#166534}
+.tag.hot{background:#dbeafe;color:#1e40af}.tag.pro{background:#fef3c7;color:#92400e}.tag.lock{background:#fee2e2;color:#991b1b}
+.tile-meta{font-size:.74rem;color:var(--muted)}
+.quiz-box,.res-box{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.15rem;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:.75rem}
+.q-badge{background:var(--navy);color:var(--amber);padding:3px 8px;border-radius:6px;font-weight:800;font-size:.82rem}
+.timer-pill{background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:20px;font-weight:800;font-size:.85rem;display:inline-block}
+.timer-pill.low{background:#fee2e2;color:#991b1b}
+.bar{width:100%;height:7px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-bottom:.9rem}
+.bar-fill{height:100%;background:var(--amber);transition:width .2s}
+.q-svg{display:flex;justify-content:center;margin-bottom:.75rem}
+.q-txt{font-size:1.02rem;margin-bottom:.85rem}
+.opts{display:flex;flex-direction:column;gap:.55rem}
+.opt{width:100%;text-align:left;padding:.78rem .9rem;background:#f8fafc;border:2px solid var(--border);border-radius:10px;font-size:.88rem;font-weight:600;cursor:pointer}
+.opt.ok{background:#dcfce7;border-color:var(--green);color:#14532d}
+.opt.no{background:#fee2e2;border-color:var(--red);color:#7f1d1d}
+.tip{margin-top:.8rem;padding:.7rem;border-radius:8px;background:#eff6ff;border-left:4px solid #2563eb;font-size:.82rem;color:#1e3a8a}
+.q-foot{margin-top:.9rem;display:flex;justify-content:flex-end}
+.res-box{text-align:center;padding:1.6rem 1rem}
+.dial{width:104px;height:104px;border-radius:50%;background:var(--navy);color:#fff;border:4px solid var(--amber);display:flex;align-items:center;justify-content:center;margin:.9rem auto;font-size:1.75rem;font-weight:900}
+.modal-bg{position:fixed;inset:0;background:rgba(2,6,23,.78);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:300}
+.modal{background:#fff;border-radius:14px;padding:1.25rem;width:100%;max-width:410px;position:relative}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:.75rem 0}
+.plan{border:1px solid var(--border);border-radius:10px;padding:.7rem;text-align:center}
+.plan.best{border:2px solid var(--amber);background:#fffbeb}
+.amt{font-size:1.35rem;font-weight:900}
+footer{text-align:center;padding:1rem;background:var(--navy);color:#cbd5e1;font-size:.76rem;margin-top:2rem}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand" onclick="exitQuiz()">
+    <div class="lights"><span class="light r"></span><span class="light a"></span><span class="light g"></span></div>
+    <div><div class="brand-title">ZIM VID DRIVE PREP</div><div class="brand-sub">Highway Code, Car Diagrams & Oral Mastery</div></div>
+  </div>
+  <button class="menu-btn" onclick="toggleDrawer()">☰</button>
+</header>
+
+<div class="backdrop hidden" id="backdrop" onclick="toggleDrawer()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head"><h3>🪪 Student Profile</h3><button class="close-btn" onclick="toggleDrawer()">&times;</button></div>
+  <div class="card-box"><strong id="d-name">Learner Driver</strong><br><span class="badge" id="d-plan">Free Plan (Tests 1–3)</span></div>
+  <div>
+    <label class="sub">Your Name</label>
+    <div class="row" style="margin-top:4px"><input type="text" id="name-in" placeholder="Enter your name"><button class="btn btn-dark" onclick="saveName()">Save</button></div>
+  </div>
+  <div class="card-box">
+    <h4>🔑 Unlock All 50 Tests</h4>
+    <p class="sub" style="margin:4px 0 8px">Activation code ($3 for 30 Days • $5 Lifetime):</p>
+    <button class="btn btn-amber full" onclick="openUnlock();toggleDrawer()">Enter Activation Code</button>
+  </div>
+  <div class="earn-box">
+    <h4>💵 Send Driving Papers & Earn $</h4>
+    <p class="sub" style="margin:4px 0 8px">Send clear VID test papers on WhatsApp and earn cash per approved paper!</p>
+    <a href="https://wa.me/263784476973?text=Hello%20Anotida%2C%20I%20have%20Zimbabwe%20driving%20test%20papers%20to%20submit%20and%20earn%20money." target="_blank" class="btn btn-green full">Submit Papers on WhatsApp</a>
+  </div>
+  <div class="card-box" style="font-size:.84rem;cursor:pointer" onclick="tapAdminSecret()">
+    <h4>🎧 Admin & Support</h4>
+    <p><strong>Anotida Chiguvare</strong></p>
+    <p>Phone: <a href="tel:+263784476973">+263784476973</a></p>
+  </div>
+  <div class="admin-box hidden" id="admin-panel">
+    <h4>🛡️ Admin Control Panel</h4>
+    <div id="admin-pin-box" style="margin-top:6px">
+      <div class="row"><input type="password" id="admin-pin-in" placeholder="Admin PIN"><button class="btn btn-dark btn-sm" onclick="unlockAdmin()">Open</button></div>
+    </div>
+    <div id="admin-controls" class="hidden" style="margin-top:8px;display:flex;flex-direction:column;gap:8px">
+      <div>
+        <strong style="font-size:.8rem">1. Generate Activation Code</strong>
+        <div class="row" style="margin-top:4px">
+          <select id="gen-tier"><option value="3">$3 (30 Days)</option><option value="5">$5 (Lifetime)</option></select>
+          <button class="btn btn-amber btn-sm" onclick="genCode()">Create</button>
+        </div>
+        <div id="gen-code-out" class="sub" style="margin-top:4px"></div>
+        <div id="admin-codes-list" class="sub" style="margin-top:4px"></div>
+      </div>
+      <div>
+        <strong style="font-size:.8rem">2. Add Highway Code Note</strong>
+        <input type="text" id="note-title-in" placeholder="Note heading" style="margin-top:4px">
+        <textarea id="note-body-in" rows="2" placeholder="Write rule or tip..." style="margin-top:4px"></textarea>
+        <button class="btn btn-dark btn-sm full" style="margin-top:4px" onclick="addAdminNote()">Publish Note</button>
+      </div>
+      <div>
+        <strong style="font-size:.8rem">3. Add Video Lesson (YouTube URL)</strong>
+        <input type="text" id="vid-title-in" placeholder="Video lesson title" style="margin-top:4px">
+        <input type="text" id="vid-url-in" placeholder="https://youtu.be/..." style="margin-top:4px">
+        <button class="btn btn-green btn-sm full" style="margin-top:4px" onclick="addAdminVideo()">Publish Video</button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<main class="container">
+  <section class="hero" id="home-view">
+    <div class="hero-txt">
+      <span class="hero-tag">🛡️ OFFICIAL ZIMBABWE VID PREP</span>
+      <h1>Pass Your Provisional License First Time</h1>
+      <p>10-minute timed VID exams (25 questions • 22/25 to pass) with car right-of-way diagrams, road signs, and updated driving classes (B, BE, C1, CE, D, DE).</p>
+      <div class="stats-bar">
+        <span class="stat-pill">📚 105+ Unique Questions</span>
+        <span class="stat-pill">🚗 Car Intersection Diagrams</span>
+        <span class="stat-pill">⏱ 10-Min Live Timer</span>
+      </div>
+      <div class="actions">
+        <button class="btn btn-amber" onclick="startTest(1)">▶ Start Free Test #1</button>
+        <button class="btn btn-light" onclick="openUnlock()">👑 Unlock All 50 Tests ($3 / $5)</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="signs-sec">
+    <div class="sec-head"><h2>🛑 Study Guide: Road Signs, Car Diagrams & Driving Classes</h2><span class="sub">First 3 items per category free</span></div>
+    <div class="tabs" id="class-tabs"></div>
+    <div class="notes-card" id="class-notes"></div>
+    <div class="signs-grid" id="signs-grid"></div>
+  </section>
+
+  <section class="sec hidden" id="videos-sec">
+    <div class="sec-head"><h2>🎬 VID Practical & Oral Video Lessons</h2><span class="sub">Added by Instructor</span></div>
+    <div class="vid-grid" id="vid-grid"></div>
+  </section>
+
+  <section class="sec" id="tests-sec">
+    <div class="sec-head"><h2>📋 50 VID Practice Tests (10 Mins • 25 Qs)</h2><span class="sub" id="tests-lbl">Tests 1–3 Free • Tests 6–15 High-Probability VID Papers</span></div>
+    <div class="tests-grid" id="tests-grid"></div>
+  </section>
+
+  <section class="quiz-box hidden" id="quiz-view">
+    <div class="quiz-top">
+      <button class="btn btn-outline btn-sm" onclick="exitQuiz()">← Quit</button>
+      <div><span class="q-badge" id="q-test">Test #1</span> <span class="timer-pill" id="q-timer">⏱ 10:00</span></div>
+      <div class="sub"><span id="q-prog">1/25</span> • Score: <strong id="q-score">0</strong>/25</div>
+    </div>
+    <div class="bar"><div class="bar-fill" id="bar-fill" style="width:4%"></div></div>
+    <div class="q-svg hidden" id="q-svg"></div>
+    <h3 class="q-txt" id="q-txt"></h3>
+    <div class="opts" id="q-opts"></div>
+    <div class="tip hidden" id="q-tip"></div>
+    <div class="q-foot"><button class="btn btn-amber hidden" id="next-btn" onclick="nextQ()">Next Question →</button></div>
+  </section>
+
+  <section class="res-box hidden" id="res-view">
+    <h2>🏆 Test Complete!</h2>
+    <p class="sub" id="res-sub"></p>
+    <div class="dial"><span id="res-num">0</span>/25</div>
+    <p id="res-status" style="font-weight:800;margin-bottom:1rem"></p>
+    <div class="actions" style="justify-content:center">
+      <button class="btn btn-amber" id="retry-btn">↻ Retake Test</button>
+      <button class="btn btn-dark" onclick="exitQuiz()">All 50 Tests</button>
+    </div>
+  </section>
+</main>
+
+<div class="modal-bg hidden" id="unlock-modal">
+  <div class="modal">
+    <button class="close-btn" style="position:absolute;top:8px;right:12px" onclick="closeUnlock()">&times;</button>
+    <h3>👑 Unlock All 50 Tests & Diagrams</h3>
+    <p class="sub" style="margin:4px 0">Unlock Tests 4–50 (including VID Hot Tests 6–15) & all diagrams.</p>
+    <div class="plans">
+      <div class="plan"><div class="amt">$3</div><strong>30-Day Pass</strong><p class="sub" style="margin:4px 0">Full 30-day access</p><a href="https://wa.me/263784476973?text=Hello%20Anotida%2C%20I%20want%20the%20%243%20activation%20code." target="_blank" class="btn btn-green full">Get $3 Code</a></div>
+      <div class="plan best"><div class="amt">$5</div><strong>Lifetime Pass</strong><p class="sub" style="margin:4px 0">Pay once forever</p><a href="https://wa.me/263784476973?text=Hello%20Anotida%2C%20I%20want%20the%20%245%20Lifetime%20code." target="_blank" class="btn btn-amber full">Get $5 Code</a></div>
+    </div>
+    <form onsubmit="activateCode(event)" class="row">
+      <input type="text" id="code-in" placeholder="Enter code e.g. ZIM5-LIFE" required>
+      <button type="submit" class="btn btn-dark">Activate</button>
+    </form>
+    <p class="sub" style="text-align:center;margin-top:8px">Support: <strong>Anotida Chiguvare</strong> • <strong>+263784476973</strong></p>
+  </div>
+</div>
+
+<footer>&copy; 2026 ZIM VID DRIVE PREP • Managed by Anotida Chiguvare (+263784476973)</footer>
+
+<script src="data.js"></script>
+<script src="data2.js"></script>
+<script src="app.js"></script>
+</body>
+  </html>
+      
